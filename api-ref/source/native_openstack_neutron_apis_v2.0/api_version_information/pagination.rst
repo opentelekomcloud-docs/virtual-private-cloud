@@ -87,7 +87,7 @@ Example Response
            {
                "status": "ACTIVE",
                "subnets": [],
-               "name": "liudongtest ",
+               "name": "liudongtest",
                "admin_state_up": false,
                "tenant_id": "6fbe9263116a4b68818cf1edce16bc4f",
                "id": "60c809cb-6731-45d0-ace8-3bf5626421a9"

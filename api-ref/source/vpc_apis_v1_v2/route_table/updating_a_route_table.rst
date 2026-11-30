@@ -51,7 +51,7 @@ Request Parameters
    |                 |                 |                                                                                           | -  The value can contain 1 to 64 characters, including letters, digits, underscores (_), hyphens (-), and periods (.).                                                                    |
    +-----------------+-----------------+-------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | description     | No              | String                                                                                    | -  Provides supplementary information about the route.                                                                                                                                    |
-   |                 |                 |                                                                                           | -  The value can contain up to 255 characters and cannot contain angle brackets (< or >).                                                                                                 |
+   |                 |                 |                                                                                           | -  The value can contain no more than 255 characters and cannot contain angle brackets (< or >).                                                                                          |
    +-----------------+-----------------+-------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | routes          | No              | :ref:`RouteTableRouteAction <vpc_apiroutetab_0004__request_routetablerouteaction>` object | -  Specifies the route list. For details, see :ref:`Table 4 <vpc_apiroutetab_0004__request_routetablerouteaction>`.                                                                       |
    |                 |                 |                                                                                           | -  Constraints:                                                                                                                                                                           |
@@ -126,7 +126,7 @@ Request Parameters
    |                 |                 |                 |    -  When **type** is set to **subeni**, the value is the ID of a supplementary network interface.                                     |
    +-----------------+-----------------+-----------------+-----------------------------------------------------------------------------------------------------------------------------------------+
    | description     | No              | String          | -  Provides supplementary information about the route.                                                                                  |
-   |                 |                 |                 | -  The value can contain up to 255 characters and cannot contain angle brackets (< or >).                                               |
+   |                 |                 |                 | -  The value can contain no more than 255 characters and cannot contain angle brackets (< or >).                                        |
    +-----------------+-----------------+-----------------+-----------------------------------------------------------------------------------------------------------------------------------------+
 
 .. _vpc_apiroutetab_0004__table1294364718262:
@@ -169,7 +169,7 @@ Request Parameters
    |                 |                 |                 |    -  When **type** is set to **subeni**, the value is the ID of a supplementary network interface.                                     |
    +-----------------+-----------------+-----------------+-----------------------------------------------------------------------------------------------------------------------------------------+
    | description     | No              | String          | -  Provides supplementary information about the route.                                                                                  |
-   |                 |                 |                 | -  The value can contain up to 255 characters and cannot contain angle brackets (< or >).                                               |
+   |                 |                 |                 | -  The value can contain no more than 255 characters and cannot contain angle brackets (< or >).                                        |
    +-----------------+-----------------+-----------------+-----------------------------------------------------------------------------------------------------------------------------------------+
 
 .. _vpc_apiroutetab_0004__table27171519267:
@@ -212,7 +212,7 @@ Request Parameters
    |                 |                 |                 |    -  When **type** is set to **subeni**, the value is the ID of a supplementary network interface.                                     |
    +-----------------+-----------------+-----------------+-----------------------------------------------------------------------------------------------------------------------------------------+
    | description     | No              | String          | -  Provides supplementary information about the route.                                                                                  |
-   |                 |                 |                 | -  The value can contain up to 255 characters and cannot contain angle brackets (< or >).                                               |
+   |                 |                 |                 | -  The value can contain no more than 255 characters and cannot contain angle brackets (< or >).                                        |
    +-----------------+-----------------+-----------------+-----------------------------------------------------------------------------------------------------------------------------------------+
 
 Example Request
@@ -292,7 +292,7 @@ Response Parameters
    | vpc_id                | String                                                                     | -  Specifies the ID of the VPC associated with the route table.                                                                         |
    +-----------------------+----------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------+
    | description           | String                                                                     | -  Provides supplementary information about the route table.                                                                            |
-   |                       |                                                                            | -  The value can contain up to 255 characters and cannot contain angle brackets (< or >).                                               |
+   |                       |                                                                            | -  The value can contain no more than 255 characters and cannot contain angle brackets (< or >).                                        |
    +-----------------------+----------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------+
    | created_at            | String                                                                     | -  Specifies the time (UTC) when the resource was created.                                                                              |
    |                       |                                                                            | -  Format: *yyyy-MM-ddTHH:mm:ss*                                                                                                        |
@@ -341,7 +341,7 @@ Response Parameters
    |                       |                       |    -  When **type** is set to **subeni**, the value is the ID of a supplementary network interface.                                     |
    +-----------------------+-----------------------+-----------------------------------------------------------------------------------------------------------------------------------------+
    | description           | String                | -  Provides supplementary information about the route.                                                                                  |
-   |                       |                       | -  The value can contain up to 255 characters and cannot contain angle brackets (< or >).                                               |
+   |                       |                       | -  The value can contain no more than 255 characters and cannot contain angle brackets (< or >).                                        |
    +-----------------------+-----------------------+-----------------------------------------------------------------------------------------------------------------------------------------+
 
 .. _vpc_apiroutetab_0004__table17950204203919:
@@ -361,6 +361,7 @@ Example Response
 
    {
        "routetable": {
+           "name": "routertable-789",
            "id": "3d42a0d4-a980-4613-ae76-a2cddecff054",
            "vpc_id": "ab78be2d-782f-42a5-aa72-35879f6890ff",
            "description": "abc",

@@ -20,19 +20,35 @@ GET /v3/{project_id}/vpc/firewalls/{firewall_id}
    +-----------------+-----------------+-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | Parameter       | Mandatory       | Type            | Description                                                                                                                                                                                |
    +=================+=================+=================+============================================================================================================================================================================================+
-   | firewall_id     | Yes             | String          | **Definition**:                                                                                                                                                                            |
+   | firewall_id     | Yes             | String          | **Definition**                                                                                                                                                                             |
    |                 |                 |                 |                                                                                                                                                                                            |
-   |                 |                 |                 | Network ACL ID. You can call the API :ref:`Querying Network ACLs <listfirewall>` to obtain the ID of the target network ACL, and then use this API to query details about the network ACL. |
+   |                 |                 |                 | Network ACL ID. You can call the :ref:`Querying Network ACLs <listfirewall>` API to obtain the ID of the target network ACL, and then use this API to query details about the network ACL. |
    |                 |                 |                 |                                                                                                                                                                                            |
-   |                 |                 |                 | **Range**:                                                                                                                                                                                 |
+   |                 |                 |                 | **Range**                                                                                                                                                                                  |
+   |                 |                 |                 |                                                                                                                                                                                            |
+   |                 |                 |                 | N/A                                                                                                                                                                                        |
+   |                 |                 |                 |                                                                                                                                                                                            |
+   |                 |                 |                 | **Constraints**                                                                                                                                                                            |
+   |                 |                 |                 |                                                                                                                                                                                            |
+   |                 |                 |                 | N/A                                                                                                                                                                                        |
+   |                 |                 |                 |                                                                                                                                                                                            |
+   |                 |                 |                 | **Default Value**                                                                                                                                                                          |
    |                 |                 |                 |                                                                                                                                                                                            |
    |                 |                 |                 | N/A                                                                                                                                                                                        |
    +-----------------+-----------------+-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-   | project_id      | Yes             | String          | **Definition**:                                                                                                                                                                            |
+   | project_id      | Yes             | String          | **Definition**                                                                                                                                                                             |
    |                 |                 |                 |                                                                                                                                                                                            |
    |                 |                 |                 | ID of the project that the network ACL belongs to.                                                                                                                                         |
    |                 |                 |                 |                                                                                                                                                                                            |
-   |                 |                 |                 | **Range**:                                                                                                                                                                                 |
+   |                 |                 |                 | **Range**                                                                                                                                                                                  |
+   |                 |                 |                 |                                                                                                                                                                                            |
+   |                 |                 |                 | N/A                                                                                                                                                                                        |
+   |                 |                 |                 |                                                                                                                                                                                            |
+   |                 |                 |                 | **Constraints**                                                                                                                                                                            |
+   |                 |                 |                 |                                                                                                                                                                                            |
+   |                 |                 |                 | N/A                                                                                                                                                                                        |
+   |                 |                 |                 |                                                                                                                                                                                            |
+   |                 |                 |                 | **Default Value**                                                                                                                                                                          |
    |                 |                 |                 |                                                                                                                                                                                            |
    |                 |                 |                 | N/A                                                                                                                                                                                        |
    +-----------------+-----------------+-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -192,39 +208,39 @@ Response Parameters
    +-----------------------+-----------------------+------------------------------------------------------------------------------------------------------------------------------------+
    | Parameter             | Type                  | Description                                                                                                                        |
    +=======================+=======================+====================================================================================================================================+
-   | key                   | String                | **Definition**:                                                                                                                    |
+   | key                   | String                | **Definition**                                                                                                                     |
    |                       |                       |                                                                                                                                    |
    |                       |                       | Tag key.                                                                                                                           |
    |                       |                       |                                                                                                                                    |
-   |                       |                       | **Range**:                                                                                                                         |
+   |                       |                       | **Range**                                                                                                                          |
    |                       |                       |                                                                                                                                    |
    |                       |                       | -  A tag key can contain a maximum of 128 Unicode characters and cannot be left blank.                                             |
    |                       |                       |                                                                                                                                    |
    |                       |                       | -  Each tag key of a resource must be unique.                                                                                      |
    |                       |                       |                                                                                                                                    |
-   |                       |                       | -  The value can contain:                                                                                                          |
-   |                       |                       |                                                                                                                                    |
-   |                       |                       |    -  Letters                                                                                                                      |
+   |                       |                       | -  A key can contain:                                                                                                              |
    |                       |                       |                                                                                                                                    |
    |                       |                       |    -  Digits                                                                                                                       |
    |                       |                       |                                                                                                                                    |
    |                       |                       |    -  Special characters: underscores (_), periods (.), colons (:), plus signs (+), hyphens (-), at signs (@), and equal signs (=) |
+   |                       |                       |                                                                                                                                    |
+   |                       |                       | - Letters                                                                                                                          |
    +-----------------------+-----------------------+------------------------------------------------------------------------------------------------------------------------------------+
-   | value                 | String                | **Definition**:                                                                                                                    |
+   | value                 | String                | **Definition**                                                                                                                     |
    |                       |                       |                                                                                                                                    |
    |                       |                       | Tag value.                                                                                                                         |
    |                       |                       |                                                                                                                                    |
-   |                       |                       | **Range**:                                                                                                                         |
+   |                       |                       | **Range**                                                                                                                          |
    |                       |                       |                                                                                                                                    |
    |                       |                       | -  Each value can contain a maximum of 255 Unicode characters and can be left blank.                                               |
    |                       |                       |                                                                                                                                    |
-   |                       |                       | -  The value can contain:                                                                                                          |
-   |                       |                       |                                                                                                                                    |
-   |                       |                       |    -  Letters                                                                                                                      |
+   |                       |                       | -  A value can contain:                                                                                                            |
    |                       |                       |                                                                                                                                    |
    |                       |                       |    -  Digits                                                                                                                       |
    |                       |                       |                                                                                                                                    |
    |                       |                       |    -  Special characters: underscores (_), colons (:), plus signs (+), hyphens (-), at signs (@), and equal signs (=)              |
+   |                       |                       |                                                                                                                                    |
+   |                       |                       | - Letters                                                                                                                          |
    +-----------------------+-----------------------+------------------------------------------------------------------------------------------------------------------------------------+
 
 .. _showfirewall__response_firewallassociation:
@@ -234,11 +250,11 @@ Response Parameters
    +-----------------------+-----------------------+------------------------------------------------------------------------------------------+
    | Parameter             | Type                  | Description                                                                              |
    +=======================+=======================+==========================================================================================+
-   | virsubnet_id          | String                | **Definition**:                                                                          |
+   | virsubnet_id          | String                | **Definition**                                                                           |
    |                       |                       |                                                                                          |
    |                       |                       | ID of the subnet associated with the network ACL.                                        |
    |                       |                       |                                                                                          |
-   |                       |                       | **Range**:                                                                               |
+   |                       |                       | **Range**                                                                                |
    |                       |                       |                                                                                          |
    |                       |                       | -  If the network ACL type is normal, it can only be associated with common subnets.     |
    |                       |                       |                                                                                          |
@@ -285,14 +301,6 @@ Response Parameters
    |                              |                       | -  allow: A network ACL rule allows traffic.                                                                                             |
    |                              |                       |                                                                                                                                          |
    |                              |                       | -  deny: A network ACL rule denies traffic.                                                                                              |
-   +------------------------------+-----------------------+------------------------------------------------------------------------------------------------------------------------------------------+
-   | project_id                   | String                | **Definition**:                                                                                                                          |
-   |                              |                       |                                                                                                                                          |
-   |                              |                       | ID of the project that the network ACL rule belongs to.                                                                                  |
-   |                              |                       |                                                                                                                                          |
-   |                              |                       | **Range**:                                                                                                                               |
-   |                              |                       |                                                                                                                                          |
-   |                              |                       | N/A                                                                                                                                      |
    +------------------------------+-----------------------+------------------------------------------------------------------------------------------------------------------------------------------+
    | protocol                     | String                | **Definition**:                                                                                                                          |
    |                              |                       |                                                                                                                                          |
@@ -407,52 +415,68 @@ Example Responses
 
 **Status code: 200**
 
-Normal response to the GET operation. For more status codes, see :ref:`Status Codes <vpc_api_0002>`.
-
 .. code-block::
 
    {
      "firewall" : {
-       "id" : "e9a7731d-5bd9-4250-a524-b9a076fd5629",
-       "name" : "network_acl_test1",
-       "description" : "network_acl_test1",
-       "project_id" : "9476ea5a8a9849c38358e43c0c3a9e12",
-       "created_at" : "2022-04-07T07:30:46.000+00:00",
-       "updated_at" : "2022-04-07T07:30:46.000+00:00",
+       "name" : "test_firewall_group2",
+       "id" : "52eebaf1-4b5d-40a9-ad12-a4afe1f6f6a9",
+       "status" : "INACTIVE",
+       "description" : "",
+       "project_id" : "0d9bc6fe433f4755ab320530cdbc058f",
        "admin_state_up" : true,
-       "enterprise_project_id" : "158ad39a-dab7-45a3-9b5a-2836b3cf93f9",
-       "status" : "ACTIVE",
+       "enterprise_project_id" : "0",
+       "type" : "normal",
        "tags" : [ ],
+       "created_at" : "2024-08-05T03:43:34Z",
+       "updated_at" : "2026-04-02T07:15:13Z",
        "ingress_rules" : [ {
-         "id" : "774cf578-e70d-ec11-a40c-b864b1cf74ea",
-         "name" : "network_acl_rule test",
-         "description" : "network_acl_rule test",
+         "name" : "",
+         "id" : "4488dd33-425f-4fdc-8409-ce9e022277be",
+         "enabled" : true,
+         "description" : "ffW",
          "action" : "allow",
-         "project_id" : "9476ea5a8a9849c38358e43c0c3a9e12",
          "protocol" : "tcp",
          "ip_version" : 4,
-         "source_ip_address" : "192.168.3.0/24",
-         "destination_ip_address" : "192.168.6.0/24",
-         "source_port" : "30-40,60-90",
-         "destination_port" : "40-60,70-90"
-       } ],
-       "egress_rules" : [ {
-         "id" : "e9a7731d-5bd9-4250-a524-b9a076fd5629",
-         "name" : "network_acl_rule test",
-         "description" : "network_acl_rule test",
+         "source_ip_address" : "0.0.0.0/0",
+         "destination_ip_address" : "0.0.0.0/0",
+         "source_port" : "22-33",
+         "destination_port" : "22-33",
+         "source_address_group_id" : null,
+         "destination_address_group_id" : null
+       }, {
+         "name" : "",
+         "id" : "4c88c20b-531c-4c18-accf-1aee34699d86",
+         "enabled" : true,
+         "description" : "",
          "action" : "allow",
-         "project_id" : "9476ea5a8a9849c38358e43c0c3a9e12",
          "protocol" : "tcp",
          "ip_version" : 4,
-         "source_ip_address" : "192.168.3.0/24",
-         "destination_ip_address" : "192.168.6.0/24",
-         "source_port" : "30-40,60-90",
-         "destination_port" : "40-60,70-90"
+         "source_ip_address" : "0.0.0.0/0",
+         "destination_ip_address" : "0.0.0.0/0",
+         "source_port" : "22,33-55",
+         "destination_port" : "22,33-55",
+         "source_address_group_id" : null,
+         "destination_address_group_id" : null
+       }, {
+         "name" : "",
+         "id" : "e697aea9-852a-4bba-9625-c2e1bd99f61c",
+         "enabled" : true,
+         "description" : "",
+         "action" : "allow",
+         "protocol" : "any",
+         "ip_version" : 4,
+         "source_ip_address" : "0.0.0.0/0",
+         "destination_ip_address" : "0.0.0.0/0",
+         "source_port" : null,
+         "destination_port" : null,
+         "source_address_group_id" : null,
+         "destination_address_group_id" : null
        } ],
-       "associations" : [ {
-         "virsubnet_id" : "8359e5b0-353f-4ef3-a071-98e67a34a143"
-       } ]
-     }
+       "egress_rules" : [ ],
+       "associations" : [ ]
+     },
+     "request_id" : "1fe762fa7dd6fd0e3836f031be03bbec"
    }
 
 Status Codes

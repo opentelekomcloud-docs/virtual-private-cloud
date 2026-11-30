@@ -90,8 +90,8 @@ Example Request
       POST https://{Endpoint}/v2.0/{project_id}/vpcs/resource_instances/action
 
       {
-          "offset": "0",
-          "limit": "100",
+          "offset": 0,
+          "limit": 100,
           "action": "filter",
           "matches": [
               {
@@ -199,7 +199,7 @@ Example Response
                {
                   "resource_detail": null,
                   "resource_id": "cdfs_cefs_wesas_12_dsad",
-                  "resource_name": "resouece1",
+                  "resource_name": "resource1",
                   "tags": [
                       {
                          "key": "key1",

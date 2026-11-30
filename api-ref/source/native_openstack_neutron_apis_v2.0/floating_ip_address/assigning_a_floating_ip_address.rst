@@ -139,15 +139,12 @@ Normal response to POST requests
            "status": "DOWN",
            "router_id": null,
            "tenant_id": "bbfe8c41dd034a07bebd592bf03b4b0c",
-           "project_id": "bbfe8c41dd034a07bebd592bf03b4b0c",
            "floating_network_id": "0a2228f2-7f8a-45f1-8e09-9039e1d09975",
            "fixed_ip_address": null,
            "floating_ip_address": "88.88.215.205",
            "port_id": null,
            "dns_name": "ecs-80-158-78-239",
-           "dns_domain": "reverse.domain-name.com",
-           "created_at": "2025-03-14T14:53:42",
-           "updated_at": "2026-03-23T20:47:41"
+           "dns_domain": "reverse.domain-name.com"
        }
    }
 

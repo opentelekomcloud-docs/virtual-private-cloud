@@ -17,17 +17,31 @@ GET /v3/{project_id}/vpc/security-groups/{security_group_id}
 
 .. table:: **Table 1** Path Parameters
 
-   +-------------------+-----------------+-----------------+--------------------------------------------------------------------+
-   | Parameter         | Mandatory       | Type            | Description                                                        |
-   +===================+=================+=================+====================================================================+
-   | project_id        | Yes             | String          | -  Definition: ID of the project that a security group belongs to. |
-   |                   |                 |                 |                                                                    |
-   |                   |                 |                 | -  Range: None                                                     |
-   +-------------------+-----------------+-----------------+--------------------------------------------------------------------+
-   | security_group_id | Yes             | String          | -  Definition: ID of a security group.                             |
-   |                   |                 |                 |                                                                    |
-   |                   |                 |                 | -  Range: None                                                     |
-   +-------------------+-----------------+-----------------+--------------------------------------------------------------------+
+   +-------------------+-----------------+-----------------+-------------------------------------------------------+
+   | Parameter         | Mandatory       | Type            | Description                                           |
+   +===================+=================+=================+=======================================================+
+   | project_id        | Yes             | String          | **Definition**                                        |
+   |                   |                 |                 |                                                       |
+   |                   |                 |                 | ID of the project that the security group belongs to. |
+   |                   |                 |                 |                                                       |
+   |                   |                 |                 | **Range**                                             |
+   |                   |                 |                 |                                                       |
+   |                   |                 |                 | N/A                                                   |
+   |                   |                 |                 |                                                       |
+   |                   |                 |                 | **Constraints**                                       |
+   |                   |                 |                 |                                                       |
+   |                   |                 |                 | N/A                                                   |
+   |                   |                 |                 |                                                       |
+   |                   |                 |                 | **Default Value**                                     |
+   |                   |                 |                 |                                                       |
+   |                   |                 |                 | N/A                                                   |
+   +-------------------+-----------------+-----------------+-------------------------------------------------------+
+   | security_group_id | Yes             | String          | **Definition**                                        |
+   |                   |                 |                 |                                                       |
+   |                   |                 |                 | Security group ID.                                    |
+   |                   |                 |                 |                                                       |
+   |                   |                 |                 | **Range**: N/A                                        |
+   +-------------------+-----------------+-----------------+-------------------------------------------------------+
 
 Request Parameters
 ------------------
@@ -104,39 +118,39 @@ Response Parameters
    +-----------------------+-----------------------+------------------------------------------------------------------------------------------------------------------------------------+
    | Parameter             | Type                  | Description                                                                                                                        |
    +=======================+=======================+====================================================================================================================================+
-   | key                   | String                | **Definition**:                                                                                                                    |
+   | key                   | String                | **Definition**                                                                                                                     |
    |                       |                       |                                                                                                                                    |
    |                       |                       | Tag key.                                                                                                                           |
    |                       |                       |                                                                                                                                    |
-   |                       |                       | **Range**:                                                                                                                         |
+   |                       |                       | **Range**                                                                                                                          |
    |                       |                       |                                                                                                                                    |
    |                       |                       | -  A tag key can contain a maximum of 128 Unicode characters and cannot be left blank.                                             |
    |                       |                       |                                                                                                                                    |
    |                       |                       | -  Each tag key of a resource must be unique.                                                                                      |
    |                       |                       |                                                                                                                                    |
-   |                       |                       | -  The value can contain:                                                                                                          |
-   |                       |                       |                                                                                                                                    |
-   |                       |                       |    -  Letters                                                                                                                      |
+   |                       |                       | -  A key can contain:                                                                                                              |
    |                       |                       |                                                                                                                                    |
    |                       |                       |    -  Digits                                                                                                                       |
    |                       |                       |                                                                                                                                    |
    |                       |                       |    -  Special characters: underscores (_), periods (.), colons (:), plus signs (+), hyphens (-), at signs (@), and equal signs (=) |
+   |                       |                       |                                                                                                                                    |
+   |                       |                       | - Letters                                                                                                                          |
    +-----------------------+-----------------------+------------------------------------------------------------------------------------------------------------------------------------+
-   | value                 | String                | **Definition**:                                                                                                                    |
+   | value                 | String                | **Definition**                                                                                                                     |
    |                       |                       |                                                                                                                                    |
    |                       |                       | Tag value.                                                                                                                         |
    |                       |                       |                                                                                                                                    |
-   |                       |                       | **Range**:                                                                                                                         |
+   |                       |                       | **Range**                                                                                                                          |
    |                       |                       |                                                                                                                                    |
    |                       |                       | -  Each value can contain a maximum of 255 Unicode characters and can be left blank.                                               |
    |                       |                       |                                                                                                                                    |
-   |                       |                       | -  The value can contain:                                                                                                          |
-   |                       |                       |                                                                                                                                    |
-   |                       |                       |    -  Letters                                                                                                                      |
+   |                       |                       | -  A value can contain:                                                                                                            |
    |                       |                       |                                                                                                                                    |
    |                       |                       |    -  Digits                                                                                                                       |
    |                       |                       |                                                                                                                                    |
    |                       |                       |    -  Special characters: underscores (_), colons (:), plus signs (+), hyphens (-), at signs (@), and equal signs (=)              |
+   |                       |                       |                                                                                                                                    |
+   |                       |                       | - Letters                                                                                                                          |
    +-----------------------+-----------------------+------------------------------------------------------------------------------------------------------------------------------------+
 
 .. _vpc_apiv3_0012__response_securitygrouprule:
@@ -179,6 +193,8 @@ Response Parameters
    |                         |                       |    -  **icmpv6**                                                                                                                                                                                                                                                     |
    |                         |                       |                                                                                                                                                                                                                                                                      |
    |                         |                       |    -  IP protocol number                                                                                                                                                                                                                                             |
+   |                         |                       |                                                                                                                                                                                                                                                                      |
+   |                         |                       |    -  **null**: All protocols are supported.                                                                                                                                                                                                                         |
    +-------------------------+-----------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | ethertype               | String                | -  Definition: IP address version of a security group rule.                                                                                                                                                                                                          |
    |                         |                       |                                                                                                                                                                                                                                                                      |
@@ -190,7 +206,7 @@ Response Parameters
    +-------------------------+-----------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | multiport               | String                | -  Definition: Port range of a security group rule.                                                                                                                                                                                                                  |
    |                         |                       |                                                                                                                                                                                                                                                                      |
-   |                         |                       | -  Range: The value can be a single port (80), a port range (1-30), or inconsecutive ports separated by commas (22,3389,80).                                                                                                                                         |
+   |                         |                       | -  Range: A single port (80), consecutive ports (1-30), or inconsecutive ports (22,3389,80) are supported. If the value is null, all ports are supported.                                                                                                            |
    +-------------------------+-----------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | action                  | String                | -  Definition: Action of a security group rule.                                                                                                                                                                                                                      |
    |                         |                       |                                                                                                                                                                                                                                                                      |
@@ -206,7 +222,11 @@ Response Parameters
    +-------------------------+-----------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | remote_group_id         | String                | -  Definition: ID of the remote security group of a security group rule. If the action of the rule is **allow**, the traffic from the remote security group is allowed. If the action of the rule is **deny**, the traffic from the remote security group is denied. |
    |                         |                       |                                                                                                                                                                                                                                                                      |
-   |                         |                       | -  Range: ID of an existing security group.                                                                                                                                                                                                                          |
+   |                         |                       | -  Range:                                                                                                                                                                                                                                                            |
+   |                         |                       |                                                                                                                                                                                                                                                                      |
+   |                         |                       |    -  The value can be the ID of the tenant's security group.                                                                                                                                                                                                        |
+   |                         |                       |                                                                                                                                                                                                                                                                      |
+   |                         |                       |    -  **null**: The source of the security group rule is not a security group.                                                                                                                                                                                       |
    +-------------------------+-----------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | remote_ip_prefix        | String                | -  Definition: Remote IP address of a security group rule.                                                                                                                                                                                                           |
    |                         |                       |                                                                                                                                                                                                                                                                      |
@@ -214,19 +234,29 @@ Response Parameters
    |                         |                       |                                                                                                                                                                                                                                                                      |
    |                         |                       |    -  If **direction** is set to **ingress**, the IP address is the inbound source and will access the instances in the security group.                                                                                                                              |
    |                         |                       |                                                                                                                                                                                                                                                                      |
-   |                         |                       | -  Range: CIDR notation format. If an IP address is transferred in the request, the IP address is automatically formatted with /32 as the subnet mask, for example, 192.168.21.45/32.                                                                                |
+   |                         |                       | -  Range:                                                                                                                                                                                                                                                            |
+   |                         |                       |                                                                                                                                                                                                                                                                      |
+   |                         |                       |    -  The value is in CIDR format. If an IP address is specified in the request, the IP address is automatically formatted with /32 as the subnet mask, for example, 192.168.21.45/32.                                                                               |
+   |                         |                       |                                                                                                                                                                                                                                                                      |
+   |                         |                       |    -  **null**: The source of the security group rule is not an IP address.                                                                                                                                                                                          |
+   |                         |                       |                                                                                                                                                                                                                                                                      |
+   |                         |                       | If **remote_ip_prefix**, **remote_group_id**, and **remote_address_group_id** are all set to **null**, the security group rule allows all IP addresses by default.                                                                                                   |
    +-------------------------+-----------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | remote_address_group_id | String                | -  Definition: ID of the remote IP address group of a security group rule.                                                                                                                                                                                           |
    |                         |                       |                                                                                                                                                                                                                                                                      |
-   |                         |                       | -  Range: ID of an existing IP address group.                                                                                                                                                                                                                        |
+   |                         |                       | -  Range:                                                                                                                                                                                                                                                            |
+   |                         |                       |                                                                                                                                                                                                                                                                      |
+   |                         |                       |    -  The value can be the ID of the tenant's IP address group.                                                                                                                                                                                                      |
+   |                         |                       |                                                                                                                                                                                                                                                                      |
+   |                         |                       |    -  **null**: The source of the security group rule is not an IP address group.                                                                                                                                                                                    |
    +-------------------------+-----------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | created_at              | String                | -  Definition: Time when a security group rule was created.                                                                                                                                                                                                          |
    |                         |                       |                                                                                                                                                                                                                                                                      |
-   |                         |                       | -  Range: UTC time in the format of yyyy-MM-ddTHH:mm:ssZ                                                                                                                                                                                                             |
+   |                         |                       | -  Range: N/A                                                                                                                                                                                                                                                        |
    +-------------------------+-----------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | updated_at              | String                | -  Definition: Time when a security group rule was updated.                                                                                                                                                                                                          |
    |                         |                       |                                                                                                                                                                                                                                                                      |
-   |                         |                       | -  Range: UTC time in the format of yyyy-MM-ddTHH:mm:ssZ                                                                                                                                                                                                             |
+   |                         |                       | -  Range: N/A                                                                                                                                                                                                                                                        |
    +-------------------------+-----------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | project_id              | String                | -  Definition: ID of the project that a security group rule belongs to.                                                                                                                                                                                              |
    |                         |                       |                                                                                                                                                                                                                                                                      |
@@ -247,8 +277,6 @@ Example Responses
 
 **Status code: 200**
 
-Normal response to the GET operation. For more status codes, see :ref:`Status Codes <vpc_api_0002>`.
-
 .. code-block::
 
    {
@@ -257,7 +285,7 @@ Normal response to the GET operation. For more status codes, see :ref:`Status Co
        "name" : "security_group_1",
        "project_id" : "060576782980d5762f9ec014dd2f1148",
        "description" : "security group description",
-       "enterprise_project_id" : 0,
+       "enterprise_project_id" : "0",
        "tags" : [ {
          "key" : "a",
          "value" : "b"
@@ -269,8 +297,8 @@ Normal response to the GET operation. For more status codes, see :ref:`Status Co
          "remote_group_id" : "69c999ad-d9ef-4d79-94fd-35e6ceb75325",
          "direction" : "ingress",
          "description" : "",
-         "created_at" : "2020-07-09T05:56:27.000+00:00",
-         "updated_at" : "2020-07-09T05:56:27.000+00:00",
+         "created_at" : "2020-07-09T05:56:27Z",
+         "updated_at" : "2020-07-09T05:56:27Z",
          "ethertype" : "IPv6",
          "action" : "allow",
          "priority" : 100,
@@ -284,8 +312,8 @@ Normal response to the GET operation. For more status codes, see :ref:`Status Co
          "security_group_id" : "69c999ad-d9ef-4d79-94fd-35e6ceb75325",
          "direction" : "egress",
          "description" : "",
-         "created_at" : "2020-07-09T05:56:27.000+00:00",
-         "updated_at" : "2020-07-09T05:56:27.000+00:00",
+         "created_at" : "2020-07-09T05:56:27Z",
+         "updated_at" : "2020-07-09T05:56:27Z",
          "ethertype" : "IPv6",
          "action" : "allow",
          "priority" : 100,
@@ -300,8 +328,8 @@ Normal response to the GET operation. For more status codes, see :ref:`Status Co
          "security_group_id" : "69c999ad-d9ef-4d79-94fd-35e6ceb75325",
          "direction" : "egress",
          "description" : "",
-         "created_at" : "2020-07-09T05:56:27.000+00:00",
-         "updated_at" : "2020-07-09T05:56:27.000+00:00",
+         "created_at" : "2020-07-09T05:56:27Z",
+         "updated_at" : "2020-07-09T05:56:27Z",
          "ethertype" : "IPv4",
          "action" : "allow",
          "priority" : 100,
@@ -317,8 +345,8 @@ Normal response to the GET operation. For more status codes, see :ref:`Status Co
          "remote_group_id" : "69c999ad-d9ef-4d79-94fd-35e6ceb75325",
          "direction" : "ingress",
          "description" : "",
-         "created_at" : "2020-07-09T05:56:27.000+00:00",
-         "updated_at" : "2020-07-09T05:56:27.000+00:00",
+         "created_at" : "2020-07-09T05:56:27Z",
+         "updated_at" : "2020-07-09T05:56:27Z",
          "ethertype" : "IPv4",
          "action" : "allow",
          "priority" : 100,
@@ -327,8 +355,8 @@ Normal response to the GET operation. For more status codes, see :ref:`Status Co
          "remote_ip_prefix" : null,
          "remote_address_group_id" : null
        } ],
-       "created_at" : "2020-07-09T05:56:27.000+00:00",
-       "updated_at" : "2020-07-09T05:56:27.000+00:00"
+       "created_at" : "2020-07-09T05:56:27Z",
+       "updated_at" : "2020-07-09T05:56:27Z"
      },
      "request_id" : "a8cf4f79ca3c22ca685e7e8872e8c20b"
    }

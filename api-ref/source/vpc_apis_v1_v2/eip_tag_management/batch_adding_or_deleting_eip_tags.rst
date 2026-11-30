@@ -39,49 +39,50 @@ POST /v2.0/{project_id}/publicips/{publicip_id}/tags/action
 Request Parameters
 ------------------
 
--  Request parameter
+.. table:: **Table 2** Request parameter
 
-   .. table:: **Table 2** Request parameter
+   +-----------------+-----------------------------------------------------------------+-----------------+---------------------------------------------------------------------------------------------------------+
+   | Parameter       | Type                                                            | Mandatory       | Description                                                                                             |
+   +=================+=================================================================+=================+=========================================================================================================+
+   | tags            | Array of :ref:`tag <eip_tag_0004__table13242848193719>` objects | Yes             | Specifies the **tag** object list. For details, see :ref:`Table 3 <eip_tag_0004__table13242848193719>`. |
+   +-----------------+-----------------------------------------------------------------+-----------------+---------------------------------------------------------------------------------------------------------+
+   | action          | String                                                          | Yes             | Specifies the operation. Possible values are as follows:                                                |
+   |                 |                                                                 |                 |                                                                                                         |
+   |                 |                                                                 |                 | -  **create**                                                                                           |
+   |                 |                                                                 |                 | -  **delete**                                                                                           |
+   +-----------------+-----------------------------------------------------------------+-----------------+---------------------------------------------------------------------------------------------------------+
 
-      +-----------------+-----------------------------------------------------------------+-----------------+---------------------------------------------------------------------------------------------------------+
-      | Parameter       | Type                                                            | Mandatory       | Description                                                                                             |
-      +=================+=================================================================+=================+=========================================================================================================+
-      | tags            | Array of :ref:`tag <eip_tag_0004__table13242848193719>` objects | Yes             | Specifies the **tag** object list. For details, see :ref:`Table 3 <eip_tag_0004__table13242848193719>`. |
-      +-----------------+-----------------------------------------------------------------+-----------------+---------------------------------------------------------------------------------------------------------+
-      | action          | String                                                          | Yes             | Specifies the operation. Possible values are as follows:                                                |
-      |                 |                                                                 |                 |                                                                                                         |
-      |                 |                                                                 |                 | -  **create**                                                                                           |
-      |                 |                                                                 |                 | -  **delete**                                                                                           |
-      +-----------------+-----------------------------------------------------------------+-----------------+---------------------------------------------------------------------------------------------------------+
+.. _eip_tag_0004__table13242848193719:
 
-   .. _eip_tag_0004__table13242848193719:
+.. table:: **Table 3** **tag** objects
 
-   .. table:: **Table 3** **tag** objects
+   +-----------------+-----------------+-----------------+------------------------------------------------------------------------------------+
+   | Parameter       | Type            | Mandatory       | Description                                                                        |
+   +=================+=================+=================+====================================================================================+
+   | key             | String          | Yes             | -  Specifies the tag key.                                                          |
+   |                 |                 |                 | -  Cannot be left blank.                                                           |
+   |                 |                 |                 | -  Can contain a maximum of 36 characters.                                         |
+   |                 |                 |                 | -  Can contain only the following character types:                                 |
+   |                 |                 |                 |                                                                                    |
+   |                 |                 |                 |    -  Uppercase letters                                                            |
+   |                 |                 |                 |    -  Lowercase letters                                                            |
+   |                 |                 |                 |    -  Digits                                                                       |
+   |                 |                 |                 |    -  Special characters, including hyphens (-), underscores (_), and at signs (@) |
+   |                 |                 |                 |                                                                                    |
+   |                 |                 |                 | -  The tag key of a VPC must be unique.                                            |
+   +-----------------+-----------------+-----------------+------------------------------------------------------------------------------------+
+   | value           | String          | Yes             | -  Specifies the tag value.                                                        |
+   |                 |                 |                 | -  Can contain a maximum of 43 characters.                                         |
+   |                 |                 |                 | -  Can contain only the following character types:                                 |
+   |                 |                 |                 |                                                                                    |
+   |                 |                 |                 |    -  Uppercase letters                                                            |
+   |                 |                 |                 |    -  Lowercase letters                                                            |
+   |                 |                 |                 |    -  Digits                                                                       |
+   |                 |                 |                 |    -  Special characters, including hyphens (-), underscores (_), and at signs (@) |
+   +-----------------+-----------------+-----------------+------------------------------------------------------------------------------------+
 
-      +-----------------+-----------------+-----------------+------------------------------------------------------------------------------------+
-      | Parameter       | Type            | Mandatory       | Description                                                                        |
-      +=================+=================+=================+====================================================================================+
-      | key             | String          | Yes             | -  Specifies the tag key.                                                          |
-      |                 |                 |                 | -  Cannot be left blank.                                                           |
-      |                 |                 |                 | -  Can contain a maximum of 36 characters.                                         |
-      |                 |                 |                 | -  Can contain only the following character types:                                 |
-      |                 |                 |                 |                                                                                    |
-      |                 |                 |                 |    -  Uppercase letters                                                            |
-      |                 |                 |                 |    -  Lowercase letters                                                            |
-      |                 |                 |                 |    -  Digits                                                                       |
-      |                 |                 |                 |    -  Special characters, including hyphens (-), underscores (_), and at signs (@) |
-      |                 |                 |                 |                                                                                    |
-      |                 |                 |                 | -  The tag key of a VPC must be unique.                                            |
-      +-----------------+-----------------+-----------------+------------------------------------------------------------------------------------+
-      | value           | String          | Yes             | -  Specifies the tag value.                                                        |
-      |                 |                 |                 | -  Can contain a maximum of 43 characters.                                         |
-      |                 |                 |                 | -  Can contain only the following character types:                                 |
-      |                 |                 |                 |                                                                                    |
-      |                 |                 |                 |    -  Uppercase letters                                                            |
-      |                 |                 |                 |    -  Lowercase letters                                                            |
-      |                 |                 |                 |    -  Digits                                                                       |
-      |                 |                 |                 |    -  Special characters, including hyphens (-), underscores (_), and at signs (@) |
-      +-----------------+-----------------+-----------------+------------------------------------------------------------------------------------+
+Example Request
+---------------
 
 -  Request example 1: Creating tags in batches
 
@@ -126,22 +127,21 @@ Request Parameters
 Response Parameters
 -------------------
 
--  Response parameter
+None
 
-   None
+Example Response
+----------------
 
--  Example response
+None
 
-   None
+Or
 
-   Or
+.. code-block::
 
-   .. code-block::
-
-      {
-             "code":"xxx",
-             "message":"xxxxx"
-      }
+   {
+          "code":"xxx",
+          "message":"xxxxx"
+   }
 
 Status Code
 -----------

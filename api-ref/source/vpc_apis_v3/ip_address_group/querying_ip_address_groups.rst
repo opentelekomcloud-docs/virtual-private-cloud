@@ -20,11 +20,19 @@ GET /v3/{project_id}/vpc/address-groups
    +-----------------+-----------------+-----------------+--------------------------------------------------------+
    | Parameter       | Mandatory       | Type            | Description                                            |
    +=================+=================+=================+========================================================+
-   | project_id      | Yes             | String          | **Definition**:                                        |
+   | project_id      | Yes             | String          | **Definition**                                         |
    |                 |                 |                 |                                                        |
    |                 |                 |                 | ID of the project that an IP address group belongs to. |
    |                 |                 |                 |                                                        |
-   |                 |                 |                 | **Range**:                                             |
+   |                 |                 |                 | **Range**                                              |
+   |                 |                 |                 |                                                        |
+   |                 |                 |                 | N/A                                                    |
+   |                 |                 |                 |                                                        |
+   |                 |                 |                 | **Constraints**                                        |
+   |                 |                 |                 |                                                        |
+   |                 |                 |                 | N/A                                                    |
+   |                 |                 |                 |                                                        |
+   |                 |                 |                 | **Default Value**                                      |
    |                 |                 |                 |                                                        |
    |                 |                 |                 | N/A                                                    |
    +-----------------+-----------------+-----------------+--------------------------------------------------------+
@@ -156,19 +164,17 @@ Response Parameters
    |                       |                                                                                              |                                                                                                                                                          |
    |                       |                                                                                              | The value can contain 0 to 255 characters and cannot contain angle brackets (< or >).                                                                    |
    +-----------------------+----------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------+
-   | max_capacity          | Integer                                                                                      | **Definition**:                                                                                                                                          |
+   | max_capacity          | Integer                                                                                      | **Definition**                                                                                                                                           |
    |                       |                                                                                              |                                                                                                                                                          |
    |                       |                                                                                              | Maximum number of IP address entries in an IP address group.                                                                                             |
    |                       |                                                                                              |                                                                                                                                                          |
-   |                       |                                                                                              | **Range**:                                                                                                                                               |
+   |                       |                                                                                              | **Range**                                                                                                                                                |
    |                       |                                                                                              |                                                                                                                                                          |
-   |                       |                                                                                              | The value can be from 0 to 20. The default value is 20.                                                                                                  |
+   |                       |                                                                                              | 0 to 20                                                                                                                                                  |
    +-----------------------+----------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------+
-   | ip_set                | Array of strings                                                                             | **Definition**:                                                                                                                                          |
+   | ip_set                | Array of strings                                                                             | **Definition**                                                                                                                                           |
    |                       |                                                                                              |                                                                                                                                                          |
    |                       |                                                                                              | IP address entries in an IP address group. Both IPv4 and IPv6 address entries are supported.                                                             |
-   |                       |                                                                                              |                                                                                                                                                          |
-   |                       |                                                                                              | **Range**:                                                                                                                                               |
    |                       |                                                                                              |                                                                                                                                                          |
    |                       |                                                                                              | An IP address entry in an IP address set can be:                                                                                                         |
    |                       |                                                                                              |                                                                                                                                                          |
@@ -228,17 +234,17 @@ Response Parameters
    |                       |                                                                                              |                                                                                                                                                          |
    |                       |                                                                                              | N/A                                                                                                                                                      |
    +-----------------------+----------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------+
-   | status                | String                                                                                       | **Definition**:                                                                                                                                          |
+   | status                | String                                                                                       | **Definition**                                                                                                                                           |
    |                       |                                                                                              |                                                                                                                                                          |
    |                       |                                                                                              | Status of an IP address group. If the IP address group is in the **UPDATING** state, it cannot be updated again.                                         |
    |                       |                                                                                              |                                                                                                                                                          |
-   |                       |                                                                                              | **Range**:                                                                                                                                               |
+   |                       |                                                                                              | **Range**                                                                                                                                                |
    |                       |                                                                                              |                                                                                                                                                          |
-   |                       |                                                                                              | -  **NORMAL**: normal (default value)                                                                                                                    |
+   |                       |                                                                                              | -  **NORMAL**                                                                                                                                            |
    |                       |                                                                                              |                                                                                                                                                          |
-   |                       |                                                                                              | -  **UPDATING**: being updated                                                                                                                           |
+   |                       |                                                                                              | -  **UPDATING**                                                                                                                                          |
    |                       |                                                                                              |                                                                                                                                                          |
-   |                       |                                                                                              | -  **UPDATE_FAILED**: update failed                                                                                                                      |
+   |                       |                                                                                              | -  **UPDATE_FAILED**                                                                                                                                     |
    +-----------------------+----------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------+
    | status_message        | String                                                                                       | **Definition**:                                                                                                                                          |
    |                       |                                                                                              |                                                                                                                                                          |
@@ -264,39 +270,39 @@ Response Parameters
    +-----------------------+-----------------------+------------------------------------------------------------------------------------------------------------------------------------+
    | Parameter             | Type                  | Description                                                                                                                        |
    +=======================+=======================+====================================================================================================================================+
-   | key                   | String                | **Definition**:                                                                                                                    |
+   | key                   | String                | **Definition**                                                                                                                     |
    |                       |                       |                                                                                                                                    |
    |                       |                       | Tag key.                                                                                                                           |
    |                       |                       |                                                                                                                                    |
-   |                       |                       | **Range**:                                                                                                                         |
+   |                       |                       | **Range**                                                                                                                          |
    |                       |                       |                                                                                                                                    |
    |                       |                       | -  A tag key can contain a maximum of 128 Unicode characters and cannot be left blank.                                             |
    |                       |                       |                                                                                                                                    |
    |                       |                       | -  Each tag key of a resource must be unique.                                                                                      |
    |                       |                       |                                                                                                                                    |
-   |                       |                       | -  The value can contain:                                                                                                          |
-   |                       |                       |                                                                                                                                    |
-   |                       |                       |    -  Letters                                                                                                                      |
+   |                       |                       | -  A key can contain:                                                                                                              |
    |                       |                       |                                                                                                                                    |
    |                       |                       |    -  Digits                                                                                                                       |
    |                       |                       |                                                                                                                                    |
    |                       |                       |    -  Special characters: underscores (_), periods (.), colons (:), plus signs (+), hyphens (-), at signs (@), and equal signs (=) |
+   |                       |                       |                                                                                                                                    |
+   |                       |                       | - Letters                                                                                                                          |
    +-----------------------+-----------------------+------------------------------------------------------------------------------------------------------------------------------------+
-   | value                 | String                | **Definition**:                                                                                                                    |
+   | value                 | String                | **Definition**                                                                                                                     |
    |                       |                       |                                                                                                                                    |
    |                       |                       | Tag value.                                                                                                                         |
    |                       |                       |                                                                                                                                    |
-   |                       |                       | **Range**:                                                                                                                         |
+   |                       |                       | **Range**                                                                                                                          |
    |                       |                       |                                                                                                                                    |
    |                       |                       | -  Each value can contain a maximum of 255 Unicode characters and can be left blank.                                               |
    |                       |                       |                                                                                                                                    |
-   |                       |                       | -  The value can contain:                                                                                                          |
-   |                       |                       |                                                                                                                                    |
-   |                       |                       |    -  Letters                                                                                                                      |
+   |                       |                       | -  A value can contain:                                                                                                            |
    |                       |                       |                                                                                                                                    |
    |                       |                       |    -  Digits                                                                                                                       |
    |                       |                       |                                                                                                                                    |
    |                       |                       |    -  Special characters: underscores (_), colons (:), plus signs (+), hyphens (-), at signs (@), and equal signs (=)              |
+   |                       |                       |                                                                                                                                    |
+   |                       |                       | - Letters                                                                                                                          |
    +-----------------------+-----------------------+------------------------------------------------------------------------------------------------------------------------------------+
 
 .. _vpc_apiv3_0023__response_ipextrasetrespoption:
@@ -366,14 +372,12 @@ Query IP address groups based on combined filters.
 
 .. code-block:: text
 
-   GET https://{{endpoint}}/v3/b2782e6708b8475c993e6064bc456bf8/vpc/address-groups?name=ipGroup-test&description=test&ip_version=4
+   GET https://{endpoint}/v3/b2782e6708b8475c993e6064bc456bf8/vpc/address-groups?name=ipGroup-test&description=test&ip_version=4
 
 Example Responses
 -----------------
 
 **Status code: 200**
-
-Normal response to the GET operation. For more status codes, see :ref:`Status Codes <vpc_api_0002>`.
 
 .. code-block::
 

@@ -20,19 +20,35 @@ DELETE /v3/{project_id}/vpc/firewalls/{firewall_id}
    +-----------------+-----------------+-----------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | Parameter       | Mandatory       | Type            | Description                                                                                                                                                                   |
    +=================+=================+=================+===============================================================================================================================================================================+
-   | firewall_id     | Yes             | String          | **Definition**:                                                                                                                                                               |
+   | firewall_id     | Yes             | String          | **Definition**                                                                                                                                                                |
    |                 |                 |                 |                                                                                                                                                                               |
-   |                 |                 |                 | Network ACL ID. You can call the API :ref:`Querying Network ACLs <listfirewall>` to obtain the ID of the target network ACL, and then use this API to delete the network ACL. |
+   |                 |                 |                 | Network ACL ID. You can call the :ref:`Querying Network ACLs <listfirewall>` API to obtain the ID of the target network ACL, and then use this API to delete the network ACL. |
    |                 |                 |                 |                                                                                                                                                                               |
-   |                 |                 |                 | **Range**:                                                                                                                                                                    |
+   |                 |                 |                 | **Range**                                                                                                                                                                     |
+   |                 |                 |                 |                                                                                                                                                                               |
+   |                 |                 |                 | N/A                                                                                                                                                                           |
+   |                 |                 |                 |                                                                                                                                                                               |
+   |                 |                 |                 | **Constraints**                                                                                                                                                               |
+   |                 |                 |                 |                                                                                                                                                                               |
+   |                 |                 |                 | N/A                                                                                                                                                                           |
+   |                 |                 |                 |                                                                                                                                                                               |
+   |                 |                 |                 | **Default Value**                                                                                                                                                             |
    |                 |                 |                 |                                                                                                                                                                               |
    |                 |                 |                 | N/A                                                                                                                                                                           |
    +-----------------+-----------------+-----------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-   | project_id      | Yes             | String          | **Definition**:                                                                                                                                                               |
+   | project_id      | Yes             | String          | **Definition**                                                                                                                                                                |
    |                 |                 |                 |                                                                                                                                                                               |
    |                 |                 |                 | ID of the project that the network ACL belongs to.                                                                                                                            |
    |                 |                 |                 |                                                                                                                                                                               |
-   |                 |                 |                 | **Range**:                                                                                                                                                                    |
+   |                 |                 |                 | **Range**                                                                                                                                                                     |
+   |                 |                 |                 |                                                                                                                                                                               |
+   |                 |                 |                 | N/A                                                                                                                                                                           |
+   |                 |                 |                 |                                                                                                                                                                               |
+   |                 |                 |                 | **Constraints**                                                                                                                                                               |
+   |                 |                 |                 |                                                                                                                                                                               |
+   |                 |                 |                 | N/A                                                                                                                                                                           |
+   |                 |                 |                 |                                                                                                                                                                               |
+   |                 |                 |                 | **Default Value**                                                                                                                                                             |
    |                 |                 |                 |                                                                                                                                                                               |
    |                 |                 |                 | N/A                                                                                                                                                                           |
    +-----------------+-----------------+-----------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -46,8 +62,6 @@ Response Parameters
 -------------------
 
 **Status code: 204**
-
-Normal response to the DELETE operation. For more status codes, see :ref:`Status Codes <vpc_api_0002>`.
 
 None
 

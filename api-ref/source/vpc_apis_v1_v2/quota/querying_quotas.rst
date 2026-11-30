@@ -27,33 +27,34 @@ Example:
 
 .. table:: **Table 1** Parameter description
 
-   +-----------------+-----------------+-----------------+------------------------------------------------------------------------------+
-   | Parameter       | Mandatory       | Type            | Description                                                                  |
-   +=================+=================+=================+==============================================================================+
-   | project_id      | Yes             | String          | Specifies the project ID.                                                    |
-   +-----------------+-----------------+-----------------+------------------------------------------------------------------------------+
-   | type            | No              | String          | -  Specifies the resource type.                                              |
-   |                 |                 |                 | -  Values:                                                                   |
-   |                 |                 |                 |                                                                              |
-   |                 |                 |                 |    -  **vpc**: VPC                                                           |
-   |                 |                 |                 |    -  **subnet**: Subnet                                                     |
-   |                 |                 |                 |    -  **securityGroup**: Security group                                      |
-   |                 |                 |                 |    -  **securityGroupRule**: Security group rule                             |
-   |                 |                 |                 |    -  **publicIp**: EIP                                                      |
-   |                 |                 |                 |    -  **vpn**: VPN                                                           |
-   |                 |                 |                 |    -  **vpcPeer**: VPC peering connection                                    |
-   |                 |                 |                 |    -  **loadbalancer**: Load balancer                                        |
-   |                 |                 |                 |    -  **listener**: Load balancer listener                                   |
-   |                 |                 |                 |    -  **physicalConnect**: Direct Connect connection                         |
-   |                 |                 |                 |    -  **virtualInterface**: Virtual interface                                |
-   |                 |                 |                 |    -  **firewall**: Firewall                                                 |
-   |                 |                 |                 |    -  **shareBandwidthIP**: IP address added to a shared bandwidth           |
-   |                 |                 |                 |    -  **shareBandwidth**: Shared bandwidth                                   |
-   |                 |                 |                 |    -  **address_group**: IP address group                                    |
-   |                 |                 |                 |    -  **flow_log**: VPC flow log                                             |
-   |                 |                 |                 |    -  **vpcContainRoutetable**: Number of route tables associated with a VPC |
-   |                 |                 |                 |    -  **routetableContainRoutes**: Number of routes in a route table         |
-   +-----------------+-----------------+-----------------+------------------------------------------------------------------------------+
+   +-----------------+-----------------+-----------------+---------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | Parameter       | Mandatory       | Type            | Description                                                                                                                                             |
+   +=================+=================+=================+=========================================================================================================================================================+
+   | project_id      | Yes             | String          | Specifies the project ID.                                                                                                                               |
+   +-----------------+-----------------+-----------------+---------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | type            | No              | String          | -  Specifies the resource type.                                                                                                                         |
+   |                 |                 |                 | -  Values:                                                                                                                                              |
+   |                 |                 |                 |                                                                                                                                                         |
+   |                 |                 |                 |    -  **vpc**: VPC                                                                                                                                      |
+   |                 |                 |                 |    -  **subnet**: Subnet                                                                                                                                |
+   |                 |                 |                 |    -  **securityGroup**: Security group                                                                                                                 |
+   |                 |                 |                 |    -  **securityGroupRule**: Security group rule                                                                                                        |
+   |                 |                 |                 |    -  **publicIp**: EIP                                                                                                                                 |
+   |                 |                 |                 |    -  **vpn**: VPN                                                                                                                                      |
+   |                 |                 |                 |    -  **vpngw**: VPN gateway (This parameter has been deprecated, but is retained for compatibility purposes. Using this parameter is not recommended.) |
+   |                 |                 |                 |    -  **vpcPeer**: VPC peering connection                                                                                                               |
+   |                 |                 |                 |    -  **loadbalancer**: Load balancer                                                                                                                   |
+   |                 |                 |                 |    -  **listener**: Load balancer listener                                                                                                              |
+   |                 |                 |                 |    -  **physicalConnect**: Direct Connect connection                                                                                                    |
+   |                 |                 |                 |    -  **virtualInterface**: Virtual interface                                                                                                           |
+   |                 |                 |                 |    -  **firewall**: Firewall                                                                                                                            |
+   |                 |                 |                 |    -  **shareBandwidthIP**: IP address added to a shared bandwidth                                                                                      |
+   |                 |                 |                 |    -  **shareBandwidth**: Shared bandwidth                                                                                                              |
+   |                 |                 |                 |    -  **address_group**: IP address group                                                                                                               |
+   |                 |                 |                 |    -  **flow_log**: VPC flow log                                                                                                                        |
+   |                 |                 |                 |    -  **vpcContainRoutetable**: Number of route tables associated with a VPC                                                                            |
+   |                 |                 |                 |    -  **routetableContainRoutes**: Number of routes in a route table                                                                                    |
+   +-----------------+-----------------+-----------------+---------------------------------------------------------------------------------------------------------------------------------------------------------+
 
 Request Parameters
 ------------------
@@ -92,39 +93,40 @@ Response Parameters
 
 .. table:: **Table 4** Description of the **resource** field
 
-   +-----------------------+-----------------------+------------------------------------------------------------------------------+
-   | Parameter             | Type                  | Description                                                                  |
-   +=======================+=======================+==============================================================================+
-   | type                  | String                | -  Specifies the resource type.                                              |
-   |                       |                       | -  Values:                                                                   |
-   |                       |                       |                                                                              |
-   |                       |                       |    -  **vpc**: VPC                                                           |
-   |                       |                       |    -  **subnet**: Subnet                                                     |
-   |                       |                       |    -  **securityGroup**: Security group                                      |
-   |                       |                       |    -  **securityGroupRule**: Security group rule                             |
-   |                       |                       |    -  **publicIp**: EIP                                                      |
-   |                       |                       |    -  **vpn**: VPN                                                           |
-   |                       |                       |    -  **vpcPeer**: VPC peering connection                                    |
-   |                       |                       |    -  **loadbalancer**: Load balancer                                        |
-   |                       |                       |    -  **listener**: Load balancer listener                                   |
-   |                       |                       |    -  **physicalConnect**: Direct Connect connection                         |
-   |                       |                       |    -  **virtualInterface**: Virtual interface                                |
-   |                       |                       |    -  **firewall**: Firewall                                                 |
-   |                       |                       |    -  **shareBandwidthIP**: IP address added to a shared bandwidth           |
-   |                       |                       |    -  **shareBandwidth**: Shared bandwidth                                   |
-   |                       |                       |    -  **address_group**: IP address group                                    |
-   |                       |                       |    -  **flow_log**: VPC flow log                                             |
-   |                       |                       |    -  **vpcContainRoutetable**: Number of route tables associated with a VPC |
-   |                       |                       |    -  **routetableContainRoutes**: Number of routes in a route table         |
-   +-----------------------+-----------------------+------------------------------------------------------------------------------+
-   | used                  | Integer               | -  Specifies the number of created network resources.                        |
-   |                       |                       | -  The value ranges from **0** to the value of **quota**.                    |
-   +-----------------------+-----------------------+------------------------------------------------------------------------------+
-   | quota                 | Integer               | -  Specifies the maximum quota values for the resources.                     |
-   |                       |                       | -  The value ranges from the default quota value to the maximum quota value. |
-   +-----------------------+-----------------------+------------------------------------------------------------------------------+
-   | min                   | Integer               | Specifies the minimum quota value allowed.                                   |
-   +-----------------------+-----------------------+------------------------------------------------------------------------------+
+   +-----------------------+-----------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | Parameter             | Type                  | Description                                                                                                                                             |
+   +=======================+=======================+=========================================================================================================================================================+
+   | type                  | String                | -  Specifies the resource type.                                                                                                                         |
+   |                       |                       | -  Values:                                                                                                                                              |
+   |                       |                       |                                                                                                                                                         |
+   |                       |                       |    -  **vpc**: VPC                                                                                                                                      |
+   |                       |                       |    -  **subnet**: Subnet                                                                                                                                |
+   |                       |                       |    -  **securityGroup**: Security group                                                                                                                 |
+   |                       |                       |    -  **securityGroupRule**: Security group rule                                                                                                        |
+   |                       |                       |    -  **publicIp**: EIP                                                                                                                                 |
+   |                       |                       |    -  **vpn**: VPN                                                                                                                                      |
+   |                       |                       |    -  **vpngw**: VPN gateway (This parameter has been deprecated, but is retained for compatibility purposes. Using this parameter is not recommended.) |
+   |                       |                       |    -  **vpcPeer**: VPC peering connection                                                                                                               |
+   |                       |                       |    -  **loadbalancer**: Load balancer                                                                                                                   |
+   |                       |                       |    -  **listener**: Load balancer listener                                                                                                              |
+   |                       |                       |    -  **physicalConnect**: Direct Connect connection                                                                                                    |
+   |                       |                       |    -  **virtualInterface**: Virtual interface                                                                                                           |
+   |                       |                       |    -  **firewall**: Firewall                                                                                                                            |
+   |                       |                       |    -  **shareBandwidthIP**: IP address added to a shared bandwidth                                                                                      |
+   |                       |                       |    -  **shareBandwidth**: Shared bandwidth                                                                                                              |
+   |                       |                       |    -  **address_group**: IP address group                                                                                                               |
+   |                       |                       |    -  **flow_log**: VPC flow log                                                                                                                        |
+   |                       |                       |    -  **vpcContainRoutetable**: Number of route tables associated with a VPC                                                                            |
+   |                       |                       |    -  **routetableContainRoutes**: Number of routes in a route table                                                                                    |
+   +-----------------------+-----------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | used                  | Integer               | -  Specifies the number of created network resources.                                                                                                   |
+   |                       |                       | -  The value ranges from **0** to the value of **quota**.                                                                                               |
+   +-----------------------+-----------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | quota                 | Integer               | -  Specifies the maximum quota values for the resources.                                                                                                |
+   |                       |                       | -  The value ranges from the default quota value to the maximum quota value.                                                                            |
+   +-----------------------+-----------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | min                   | Integer               | Specifies the minimum quota value allowed.                                                                                                              |
+   +-----------------------+-----------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------+
 
 .. note::
 
@@ -172,6 +174,12 @@ Example Response
                    "type": "vpn",
                    "used": 0,
                    "quota": 5,
+                   "min": 0
+               },
+               {
+                   "type": "vpngw",
+                   "used": 0,
+                   "quota": 2,
                    "min": 0
                },
                {
@@ -239,7 +247,13 @@ Example Response
                    "used": 0,
                    "quota": 200,
                    "min": 0
-               }
+               },
+               {
+                    "type": "address_group",
+                    "used": 0,
+                    "quota": 50,
+                    "min": 0
+                }
            ]
        }
    }

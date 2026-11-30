@@ -20,19 +20,35 @@ DELETE /v3/{project_id}/vpc/address-groups/{address_group_id}
    +------------------+-----------------+-----------------+--------------------------------------------------------+
    | Parameter        | Mandatory       | Type            | Description                                            |
    +==================+=================+=================+========================================================+
-   | address_group_id | Yes             | String          | **Definition**:                                        |
+   | address_group_id | Yes             | String          | **Definition**                                         |
    |                  |                 |                 |                                                        |
    |                  |                 |                 | ID of an IP address group.                             |
    |                  |                 |                 |                                                        |
-   |                  |                 |                 | **Range**:                                             |
+   |                  |                 |                 | **Range**                                              |
+   |                  |                 |                 |                                                        |
+   |                  |                 |                 | N/A                                                    |
+   |                  |                 |                 |                                                        |
+   |                  |                 |                 | **Constraints**                                        |
+   |                  |                 |                 |                                                        |
+   |                  |                 |                 | N/A                                                    |
+   |                  |                 |                 |                                                        |
+   |                  |                 |                 | **Default Value**                                      |
    |                  |                 |                 |                                                        |
    |                  |                 |                 | N/A                                                    |
    +------------------+-----------------+-----------------+--------------------------------------------------------+
-   | project_id       | Yes             | String          | **Definition**:                                        |
+   | project_id       | Yes             | String          | **Definition**                                         |
    |                  |                 |                 |                                                        |
    |                  |                 |                 | ID of the project that an IP address group belongs to. |
    |                  |                 |                 |                                                        |
-   |                  |                 |                 | **Range**:                                             |
+   |                  |                 |                 | **Range**                                              |
+   |                  |                 |                 |                                                        |
+   |                  |                 |                 | N/A                                                    |
+   |                  |                 |                 |                                                        |
+   |                  |                 |                 | **Constraints**                                        |
+   |                  |                 |                 |                                                        |
+   |                  |                 |                 | N/A                                                    |
+   |                  |                 |                 |                                                        |
+   |                  |                 |                 | **Default Value**                                      |
    |                  |                 |                 |                                                        |
    |                  |                 |                 | N/A                                                    |
    +------------------+-----------------+-----------------+--------------------------------------------------------+
@@ -47,8 +63,6 @@ Response Parameters
 
 **Status code: 204**
 
-Normal response to the DELETE operation. For more status codes, see :ref:`Status Codes <vpc_api_0002>`.
-
 None
 
 Example Requests
@@ -58,7 +72,7 @@ Delete the IP address group whose ID is **dd18a501-fcd5-4adc-acfe-b0e2384baf08**
 
 .. code-block:: text
 
-   DELETE https://{{endpoint}}/v3/{{tenant_id}}/vpc/address-groups/dd18a501-fcd5-4adc-acfe-b0e2384baf08
+   DELETE https://{endpoint}/v3/{project_id}/vpc/address-groups/dd18a501-fcd5-4adc-acfe-b0e2384baf08
 
 Example Responses
 -----------------

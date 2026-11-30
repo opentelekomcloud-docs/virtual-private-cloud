@@ -20,11 +20,19 @@ POST /v3/{project_id}/vpc/firewalls
    +-----------------+-----------------+-----------------+----------------------------------------------------+
    | Parameter       | Mandatory       | Type            | Description                                        |
    +=================+=================+=================+====================================================+
-   | project_id      | Yes             | String          | **Definition**:                                    |
+   | project_id      | Yes             | String          | **Definition**                                     |
    |                 |                 |                 |                                                    |
    |                 |                 |                 | ID of the project that the network ACL belongs to. |
    |                 |                 |                 |                                                    |
-   |                 |                 |                 | **Range**:                                         |
+   |                 |                 |                 | **Range**                                          |
+   |                 |                 |                 |                                                    |
+   |                 |                 |                 | N/A                                                |
+   |                 |                 |                 |                                                    |
+   |                 |                 |                 | **Constraints**                                    |
+   |                 |                 |                 |                                                    |
+   |                 |                 |                 | N/A                                                |
+   |                 |                 |                 |                                                    |
+   |                 |                 |                 | **Default Value**                                  |
    |                 |                 |                 |                                                    |
    |                 |                 |                 | N/A                                                |
    +-----------------+-----------------+-----------------+----------------------------------------------------+
@@ -171,53 +179,53 @@ Request Parameters
    +-----------------+-----------------+-----------------+------------------------------------------------------------------------------------------------------------------------------------+
    | Parameter       | Mandatory       | Type            | Description                                                                                                                        |
    +=================+=================+=================+====================================================================================================================================+
-   | key             | Yes             | String          | **Definition**:                                                                                                                    |
+   | key             | Yes             | String          | **Definition**                                                                                                                     |
    |                 |                 |                 |                                                                                                                                    |
    |                 |                 |                 | Tag key.                                                                                                                           |
    |                 |                 |                 |                                                                                                                                    |
-   |                 |                 |                 | **Constraints**:                                                                                                                   |
+   |                 |                 |                 | **Constraints**                                                                                                                    |
    |                 |                 |                 |                                                                                                                                    |
    |                 |                 |                 | N/A                                                                                                                                |
    |                 |                 |                 |                                                                                                                                    |
-   |                 |                 |                 | **Range**:                                                                                                                         |
+   |                 |                 |                 | **Range**                                                                                                                          |
    |                 |                 |                 |                                                                                                                                    |
    |                 |                 |                 | -  A tag key can contain a maximum of 128 Unicode characters and cannot be left blank.                                             |
    |                 |                 |                 |                                                                                                                                    |
    |                 |                 |                 | -  Each tag key of a resource must be unique.                                                                                      |
    |                 |                 |                 |                                                                                                                                    |
-   |                 |                 |                 | -  The value can contain:                                                                                                          |
-   |                 |                 |                 |                                                                                                                                    |
-   |                 |                 |                 |    -  Letters                                                                                                                      |
+   |                 |                 |                 | -  A key can contain:                                                                                                              |
    |                 |                 |                 |                                                                                                                                    |
    |                 |                 |                 |    -  Digits                                                                                                                       |
    |                 |                 |                 |                                                                                                                                    |
    |                 |                 |                 |    -  Special characters: underscores (_), periods (.), colons (:), plus signs (+), hyphens (-), at signs (@), and equal signs (=) |
    |                 |                 |                 |                                                                                                                                    |
-   |                 |                 |                 | **Default Value**:                                                                                                                 |
+   |                 |                 |                 | - Letters                                                                                                                          |
+   |                 |                 |                 |                                                                                                                                    |
+   |                 |                 |                 | **Default Value**                                                                                                                  |
    |                 |                 |                 |                                                                                                                                    |
    |                 |                 |                 | N/A                                                                                                                                |
    +-----------------+-----------------+-----------------+------------------------------------------------------------------------------------------------------------------------------------+
-   | value           | Yes             | String          | **Definition**:                                                                                                                    |
+   | value           | Yes             | String          | **Definition**                                                                                                                     |
    |                 |                 |                 |                                                                                                                                    |
    |                 |                 |                 | Tag value.                                                                                                                         |
    |                 |                 |                 |                                                                                                                                    |
-   |                 |                 |                 | **Constraints**:                                                                                                                   |
+   |                 |                 |                 | **Constraints**                                                                                                                    |
    |                 |                 |                 |                                                                                                                                    |
    |                 |                 |                 | N/A                                                                                                                                |
    |                 |                 |                 |                                                                                                                                    |
-   |                 |                 |                 | **Range**:                                                                                                                         |
+   |                 |                 |                 | **Range**                                                                                                                          |
    |                 |                 |                 |                                                                                                                                    |
    |                 |                 |                 | -  Each value can contain a maximum of 255 Unicode characters and can be left blank.                                               |
    |                 |                 |                 |                                                                                                                                    |
-   |                 |                 |                 | -  The value can contain:                                                                                                          |
-   |                 |                 |                 |                                                                                                                                    |
-   |                 |                 |                 |    -  Letters                                                                                                                      |
+   |                 |                 |                 | -  A value can contain:                                                                                                            |
    |                 |                 |                 |                                                                                                                                    |
    |                 |                 |                 |    -  Digits                                                                                                                       |
    |                 |                 |                 |                                                                                                                                    |
    |                 |                 |                 |    -  Special characters: underscores (_), colons (:), plus signs (+), hyphens (-), at signs (@), and equal signs (=)              |
    |                 |                 |                 |                                                                                                                                    |
-   |                 |                 |                 | **Default Value**:                                                                                                                 |
+   |                 |                 |                 | - Letters                                                                                                                          |
+   |                 |                 |                 |                                                                                                                                    |
+   |                 |                 |                 | **Default Value**                                                                                                                  |
    |                 |                 |                 |                                                                                                                                    |
    |                 |                 |                 | N/A                                                                                                                                |
    +-----------------+-----------------+-----------------+------------------------------------------------------------------------------------------------------------------------------------+
@@ -372,39 +380,39 @@ Response Parameters
    +-----------------------+-----------------------+------------------------------------------------------------------------------------------------------------------------------------+
    | Parameter             | Type                  | Description                                                                                                                        |
    +=======================+=======================+====================================================================================================================================+
-   | key                   | String                | **Definition**:                                                                                                                    |
+   | key                   | String                | **Definition**                                                                                                                     |
    |                       |                       |                                                                                                                                    |
    |                       |                       | Tag key.                                                                                                                           |
    |                       |                       |                                                                                                                                    |
-   |                       |                       | **Range**:                                                                                                                         |
+   |                       |                       | **Range**                                                                                                                          |
    |                       |                       |                                                                                                                                    |
    |                       |                       | -  A tag key can contain a maximum of 128 Unicode characters and cannot be left blank.                                             |
    |                       |                       |                                                                                                                                    |
    |                       |                       | -  Each tag key of a resource must be unique.                                                                                      |
    |                       |                       |                                                                                                                                    |
-   |                       |                       | -  The value can contain:                                                                                                          |
-   |                       |                       |                                                                                                                                    |
-   |                       |                       |    -  Letters                                                                                                                      |
+   |                       |                       | -  A key can contain:                                                                                                              |
    |                       |                       |                                                                                                                                    |
    |                       |                       |    -  Digits                                                                                                                       |
    |                       |                       |                                                                                                                                    |
    |                       |                       |    -  Special characters: underscores (_), periods (.), colons (:), plus signs (+), hyphens (-), at signs (@), and equal signs (=) |
+   |                       |                       |                                                                                                                                    |
+   |                       |                       | - Letters                                                                                                                          |
    +-----------------------+-----------------------+------------------------------------------------------------------------------------------------------------------------------------+
-   | value                 | String                | **Definition**:                                                                                                                    |
+   | value                 | String                | **Definition**                                                                                                                     |
    |                       |                       |                                                                                                                                    |
    |                       |                       | Tag value.                                                                                                                         |
    |                       |                       |                                                                                                                                    |
-   |                       |                       | **Range**:                                                                                                                         |
+   |                       |                       | **Range**                                                                                                                          |
    |                       |                       |                                                                                                                                    |
    |                       |                       | -  Each value can contain a maximum of 255 Unicode characters and can be left blank.                                               |
    |                       |                       |                                                                                                                                    |
-   |                       |                       | -  The value can contain:                                                                                                          |
-   |                       |                       |                                                                                                                                    |
-   |                       |                       |    -  Letters                                                                                                                      |
+   |                       |                       | -  A value can contain:                                                                                                            |
    |                       |                       |                                                                                                                                    |
    |                       |                       |    -  Digits                                                                                                                       |
    |                       |                       |                                                                                                                                    |
    |                       |                       |    -  Special characters: underscores (_), colons (:), plus signs (+), hyphens (-), at signs (@), and equal signs (=)              |
+   |                       |                       |                                                                                                                                    |
+   |                       |                       | - Letters                                                                                                                          |
    +-----------------------+-----------------------+------------------------------------------------------------------------------------------------------------------------------------+
 
 .. _createfirewall__response_firewallassociation:
@@ -414,11 +422,11 @@ Response Parameters
    +-----------------------+-----------------------+------------------------------------------------------------------------------------------+
    | Parameter             | Type                  | Description                                                                              |
    +=======================+=======================+==========================================================================================+
-   | virsubnet_id          | String                | **Definition**:                                                                          |
+   | virsubnet_id          | String                | **Definition**                                                                           |
    |                       |                       |                                                                                          |
    |                       |                       | ID of the subnet associated with the network ACL.                                        |
    |                       |                       |                                                                                          |
-   |                       |                       | **Range**:                                                                               |
+   |                       |                       | **Range**                                                                                |
    |                       |                       |                                                                                          |
    |                       |                       | -  If the network ACL type is normal, it can only be associated with common subnets.     |
    |                       |                       |                                                                                          |
@@ -465,14 +473,6 @@ Response Parameters
    |                              |                       | -  allow: A network ACL rule allows traffic.                                                                                             |
    |                              |                       |                                                                                                                                          |
    |                              |                       | -  deny: A network ACL rule denies traffic.                                                                                              |
-   +------------------------------+-----------------------+------------------------------------------------------------------------------------------------------------------------------------------+
-   | project_id                   | String                | **Definition**:                                                                                                                          |
-   |                              |                       |                                                                                                                                          |
-   |                              |                       | ID of the project that the network ACL rule belongs to.                                                                                  |
-   |                              |                       |                                                                                                                                          |
-   |                              |                       | **Range**:                                                                                                                               |
-   |                              |                       |                                                                                                                                          |
-   |                              |                       | N/A                                                                                                                                      |
    +------------------------------+-----------------------+------------------------------------------------------------------------------------------------------------------------------------------+
    | protocol                     | String                | **Definition**:                                                                                                                          |
    |                              |                       |                                                                                                                                          |
@@ -595,21 +595,21 @@ Example Responses
 
 **Status code: 201**
 
-Normal response to the POST operation. For more status codes, see :ref:`Status Codes <vpc_api_0002>`.
-
 .. code-block::
 
    {
+     "request_id" : "3cd93a6a027838846e21475084ed9562",
      "firewall" : {
        "id" : "e9a7731d-5bd9-4250-a524-b9a076fd5629",
        "name" : "network_acl_test1",
        "description" : "network_acl_test1",
        "project_id" : "9476ea5a8a9849c38358e43c0c3a9e12",
-       "created_at" : "2022-04-07T07:30:46.000+00:00",
-       "updated_at" : "2022-04-07T07:30:46.000+00:00",
+       "created_at" : "2022-04-07T07:30:46Z",
+       "updated_at" : "2022-04-07T07:30:46Z",
        "admin_state_up" : true,
        "enterprise_project_id" : "158ad39a-dab7-45a3-9b5a-2836b3cf93f9",
-       "status" : "INACTIVE",
+       "status" : "ACTIVE",
+       "type" : "normal",
        "tags" : [ ],
        "ingress_rules" : [ ],
        "egress_rules" : [ ],
