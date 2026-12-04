@@ -30,12 +30,12 @@ Example:
    +-----------------+-----------------+-----------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | Parameter       | Mandatory       | Type            | Description                                                                                                                                                                                                                        |
    +=================+=================+=================+====================================================================================================================================================================================================================================+
-   | id              | No              | String          | Specifies that the VPC peering connection ID is used as the filtering condition.                                                                                                                                                   |
+   | id              | No              | String          | Specifies the VPC peering connection ID that will be used as the filter.                                                                                                                                                           |
    +-----------------+-----------------+-----------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-   | name            | No              | String          | -  Specifies that the peering connection name is used as the filter.                                                                                                                                                               |
+   | name            | No              | String          | -  Specifies the VPC peering connection name that will be used as the filter.                                                                                                                                                      |
    |                 |                 |                 | -  The value can contain no more than 64 characters.                                                                                                                                                                               |
    +-----------------+-----------------+-----------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-   | status          | No              | String          | Specifies that the VPC peering connection status is used as the filtering condition.                                                                                                                                               |
+   | status          | No              | String          | Specifies the VPC peering connection status that will be used as the filter.                                                                                                                                                       |
    |                 |                 |                 |                                                                                                                                                                                                                                    |
    |                 |                 |                 | Range:                                                                                                                                                                                                                             |
    |                 |                 |                 |                                                                                                                                                                                                                                    |
@@ -45,9 +45,9 @@ Example:
    |                 |                 |                 | -  **DELETED**                                                                                                                                                                                                                     |
    |                 |                 |                 | -  **ACTIVE**                                                                                                                                                                                                                      |
    +-----------------+-----------------+-----------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-   | tenant_id       | No              | String          | Specifies that the tenant ID is used as the filtering condition.                                                                                                                                                                   |
+   | tenant_id       | No              | String          | Specifies the tenant ID that will be used as the filter.                                                                                                                                                                           |
    +-----------------+-----------------+-----------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-   | vpc_id          | No              | String          | Specifies that the VPC ID is used as the filtering condition.                                                                                                                                                                      |
+   | vpc_id          | No              | String          | Specifies the VPC ID that will be used as the filter.                                                                                                                                                                              |
    +-----------------+-----------------+-----------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | marker          | No              | String          | Specifies a resource ID for pagination query, indicating that the query starts from the next record of the specified resource ID.                                                                                                  |
    |                 |                 |                 |                                                                                                                                                                                                                                    |
@@ -165,8 +165,11 @@ Example Response
                    "tenant_id": "f65e9ebc-ed5d-418b-a931-9a723718ba4e"
                },
                "name": "test",
+               "description": "test",
                "id": "b147a74b-39bb-4c7a-aed5-19cac4c2df13",
-               "status": "ACTIVE"
+               "status": "ACTIVE",
+               "created_at": "2026-04-15T07:43:34",
+               "updated_at": "2026-04-15T07:43:36"
            }
        ]
    }

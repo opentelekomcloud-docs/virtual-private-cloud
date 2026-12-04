@@ -114,8 +114,8 @@ Example Request
               "name": "subnet02",
               "ipv6_enable": true,
               "dhcp_enable": false,
-              "primary_dns": "114.xx.xx.115",
-              "secondary_dns": "114.xx.xx.116",
+              "primary_dns": "114.111.111.115",
+              "secondary_dns": "114.111.111.116",
               "extra_dhcp_opts": [
                   {
                       "opt_value": "10.100.0.33,10.100.0.34",

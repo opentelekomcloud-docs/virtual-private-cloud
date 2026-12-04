@@ -12,7 +12,7 @@ This API is used to query the IP address usage on a specified network.
 
 The obtained information includes the total number of IP addresses on the network, the number of in-use IP addresses on the network, the total number of IP addresses on each subnet, and the number of in-use IP addresses on the subnet.
 
-.. important::
+.. note::
 
    -  The first and the last two IP addresses on each subnet are reserved by the system for the gateway and DHCP service.
    -  The total number of IP addresses and the number of in-use IP addresses described in this section and the subsequent sections do not include the IP addresses reserved by the system.

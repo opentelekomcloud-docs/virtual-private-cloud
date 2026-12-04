@@ -95,6 +95,7 @@ Example Response
 
    {
        "name": "test",
+       "description": "test",
        "id": "22b76469-08e3-4937-8c1d-7aad34892be1",
        "request_vpc_info": {
           "vpc_id": "9daeac7c-a98f-430f-8e38-67f9c044e299",

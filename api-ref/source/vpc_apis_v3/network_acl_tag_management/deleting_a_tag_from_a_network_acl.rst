@@ -8,7 +8,9 @@ Deleting a Tag from a Network ACL
 Function
 --------
 
-This API is used to delete a tag from a specified network ACL. This is an idempotent API. The tag key cannot be left blank or be an empty string. If the key of the tag to be deleted does not exist, 404 will be returned.
+This API is used to delete a tag from a network ACL.
+
+This API is idempotent. If the key to be deleted does not exist, error 404 is reported. The key cannot be empty or an empty string.
 
 URI
 ---
@@ -20,15 +22,53 @@ DELETE /v3/{project_id}/firewalls/{firewall_id}/tags/{tag_key}
    +-----------------+-----------------+-----------------+---------------------------------------------+
    | Parameter       | Mandatory       | Type            | Description                                 |
    +=================+=================+=================+=============================================+
-   | firewall_id     | Yes             | String          | The unique ID of a network ACL.             |
+   | firewall_id     | Yes             | String          | **Definition**                              |
    |                 |                 |                 |                                             |
-   |                 |                 |                 | The value is a string in UUID format.       |
+   |                 |                 |                 | ID of a network ACL.                        |
+   |                 |                 |                 |                                             |
+   |                 |                 |                 | **Constraints**                             |
    |                 |                 |                 |                                             |
    |                 |                 |                 | The network ACL with a given ID must exist. |
+   |                 |                 |                 |                                             |
+   |                 |                 |                 | **Range**                                   |
+   |                 |                 |                 |                                             |
+   |                 |                 |                 | The value must be a valid UUID.             |
+   |                 |                 |                 |                                             |
+   |                 |                 |                 | **Default Value**                           |
+   |                 |                 |                 |                                             |
+   |                 |                 |                 | N/A                                         |
    +-----------------+-----------------+-----------------+---------------------------------------------+
-   | project_id      | Yes             | String          | Project ID                                  |
+   | project_id      | Yes             | String          | **Definition**                              |
+   |                 |                 |                 |                                             |
+   |                 |                 |                 | Project ID.                                 |
+   |                 |                 |                 |                                             |
+   |                 |                 |                 | **Constraints**                             |
+   |                 |                 |                 |                                             |
+   |                 |                 |                 | N/A                                         |
+   |                 |                 |                 |                                             |
+   |                 |                 |                 | **Range**                                   |
+   |                 |                 |                 |                                             |
+   |                 |                 |                 | N/A                                         |
+   |                 |                 |                 |                                             |
+   |                 |                 |                 | **Default Value**                           |
+   |                 |                 |                 |                                             |
+   |                 |                 |                 | N/A                                         |
    +-----------------+-----------------+-----------------+---------------------------------------------+
-   | tag_key         | Yes             | String          | Tag key                                     |
+   | tag_key         | Yes             | String          | **Definition**                              |
+   |                 |                 |                 |                                             |
+   |                 |                 |                 | Tag key.                                    |
+   |                 |                 |                 |                                             |
+   |                 |                 |                 | **Constraints**                             |
+   |                 |                 |                 |                                             |
+   |                 |                 |                 | N/A                                         |
+   |                 |                 |                 |                                             |
+   |                 |                 |                 | **Range**                                   |
+   |                 |                 |                 |                                             |
+   |                 |                 |                 | N/A                                         |
+   |                 |                 |                 |                                             |
+   |                 |                 |                 | **Default Value**                           |
+   |                 |                 |                 |                                             |
+   |                 |                 |                 | N/A                                         |
    +-----------------+-----------------+-----------------+---------------------------------------------+
 
 Request Parameters
@@ -40,8 +80,6 @@ Response Parameters
 -------------------
 
 **Status code: 204**
-
-Normal request response. For more status codes, see :ref:`Status Codes <vpc_api_0002>`.
 
 None
 

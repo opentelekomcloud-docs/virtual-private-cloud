@@ -152,7 +152,7 @@ Example Response
    {
        "flow_log": {
            "id": "f49f00f1-0f15-470a-a8c5-4e879e461c8d",
-           "name": " flow-log-update",
+           "name": "flow-log-update",
            "description": "update",
            "tenant_id": "b2782e6708b8475c993e6064bc456bf8",
            "resource_type": "port",

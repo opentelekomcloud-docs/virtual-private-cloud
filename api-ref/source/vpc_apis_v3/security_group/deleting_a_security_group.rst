@@ -22,17 +22,41 @@ DELETE /v3/{project_id}/vpc/security-groups/{security_group_id}
 
 .. table:: **Table 1** Path Parameters
 
-   +-------------------+-----------------+-----------------+--------------------------------------------------------------------+
-   | Parameter         | Mandatory       | Type            | Description                                                        |
-   +===================+=================+=================+====================================================================+
-   | project_id        | Yes             | String          | -  Definition: ID of the project that a security group belongs to. |
-   |                   |                 |                 |                                                                    |
-   |                   |                 |                 | -  Range: None                                                     |
-   +-------------------+-----------------+-----------------+--------------------------------------------------------------------+
-   | security_group_id | Yes             | String          | -  Definition: ID of a security group.                             |
-   |                   |                 |                 |                                                                    |
-   |                   |                 |                 | -  Range: None                                                     |
-   +-------------------+-----------------+-----------------+--------------------------------------------------------------------+
+   +-------------------+-----------------+-----------------+-------------------------------------------------------+
+   | Parameter         | Mandatory       | Type            | Description                                           |
+   +===================+=================+=================+=======================================================+
+   | project_id        | Yes             | String          | **Definition**                                        |
+   |                   |                 |                 |                                                       |
+   |                   |                 |                 | ID of the project that the security group belongs to. |
+   |                   |                 |                 |                                                       |
+   |                   |                 |                 | **Range**                                             |
+   |                   |                 |                 |                                                       |
+   |                   |                 |                 | N/A                                                   |
+   |                   |                 |                 |                                                       |
+   |                   |                 |                 | **Constraints**                                       |
+   |                   |                 |                 |                                                       |
+   |                   |                 |                 | N/A                                                   |
+   |                   |                 |                 |                                                       |
+   |                   |                 |                 | **Default Value**                                     |
+   |                   |                 |                 |                                                       |
+   |                   |                 |                 | N/A                                                   |
+   +-------------------+-----------------+-----------------+-------------------------------------------------------+
+   | security_group_id | Yes             | String          | **Definition**                                        |
+   |                   |                 |                 |                                                       |
+   |                   |                 |                 | Security group ID.                                    |
+   |                   |                 |                 |                                                       |
+   |                   |                 |                 | **Range**                                             |
+   |                   |                 |                 |                                                       |
+   |                   |                 |                 | N/A                                                   |
+   |                   |                 |                 |                                                       |
+   |                   |                 |                 | **Constraints**                                       |
+   |                   |                 |                 |                                                       |
+   |                   |                 |                 | N/A                                                   |
+   |                   |                 |                 |                                                       |
+   |                   |                 |                 | **Default Value**                                     |
+   |                   |                 |                 |                                                       |
+   |                   |                 |                 | N/A                                                   |
+   +-------------------+-----------------+-----------------+-------------------------------------------------------+
 
 Request Parameters
 ------------------
@@ -43,8 +67,6 @@ Response Parameters
 -------------------
 
 **Status code: 204**
-
-Normal response to the DELETE operation. For more status codes, see :ref:`Status Codes <vpc_api_0002>`.
 
 None
 
