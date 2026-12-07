@@ -104,6 +104,7 @@ Example Response
    {
        "peering": {
            "name": "test",
+           "description": "test",
            "id": "22b76469-08e3-4937-8c1d-7aad34892be1",
            "request_vpc_info": {
               "vpc_id": "9daeac7c-a98f-430f-8e38-67f9c044e299",
@@ -113,7 +114,9 @@ Example Response
               "vpc_id": "f583c072-0bb8-4e19-afb2-afb7c1693be5",
               "tenant_id": "f65e9ebc-ed5d-418b-a931-9a723718ba4e"
            },
-           "status": "ACTIVE"
+           "status": "ACTIVE",
+           "created_at": "2026-04-15T07:43:34",
+           "updated_at": "2026-04-15T07:43:36"
        }
    }
 

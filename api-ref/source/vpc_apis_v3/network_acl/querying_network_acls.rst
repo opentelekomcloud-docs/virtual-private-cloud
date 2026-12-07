@@ -20,82 +20,152 @@ GET /v3/{project_id}/vpc/firewalls
    +-----------------+-----------------+-----------------+----------------------------------------------------+
    | Parameter       | Mandatory       | Type            | Description                                        |
    +=================+=================+=================+====================================================+
-   | project_id      | Yes             | String          | **Definition**:                                    |
+   | project_id      | Yes             | String          | **Definition**                                     |
    |                 |                 |                 |                                                    |
    |                 |                 |                 | ID of the project that the network ACL belongs to. |
    |                 |                 |                 |                                                    |
-   |                 |                 |                 | **Range**:                                         |
+   |                 |                 |                 | **Range**                                          |
+   |                 |                 |                 |                                                    |
+   |                 |                 |                 | N/A                                                |
+   |                 |                 |                 |                                                    |
+   |                 |                 |                 | **Constraints**                                    |
+   |                 |                 |                 |                                                    |
+   |                 |                 |                 | N/A                                                |
+   |                 |                 |                 |                                                    |
+   |                 |                 |                 | **Default Value**                                  |
    |                 |                 |                 |                                                    |
    |                 |                 |                 | N/A                                                |
    +-----------------+-----------------+-----------------+----------------------------------------------------+
 
 .. table:: **Table 2** Query Parameters
 
-   +-----------------------+-----------------+------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+
-   | Parameter             | Mandatory       | Type             | Description                                                                                                                                                 |
-   +=======================+=================+==================+=============================================================================================================================================================+
-   | limit                 | No              | Integer          | **Definition**:                                                                                                                                             |
-   |                       |                 |                  |                                                                                                                                                             |
-   |                       |                 |                  | Number of resources on each page.                                                                                                                           |
-   |                       |                 |                  |                                                                                                                                                             |
-   |                       |                 |                  | **Range**:                                                                                                                                                  |
-   |                       |                 |                  |                                                                                                                                                             |
-   |                       |                 |                  | 0 to 2000                                                                                                                                                   |
-   +-----------------------+-----------------+------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+
-   | marker                | No              | String           | **Definition**:                                                                                                                                             |
-   |                       |                 |                  |                                                                                                                                                             |
-   |                       |                 |                  | Start resource ID of pagination query. If the parameter is left blank, only resources on the first page are queried.                                        |
-   |                       |                 |                  |                                                                                                                                                             |
-   |                       |                 |                  | **Range**:                                                                                                                                                  |
-   |                       |                 |                  |                                                                                                                                                             |
-   |                       |                 |                  | Network ACL ID.                                                                                                                                             |
-   +-----------------------+-----------------+------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+
-   | id                    | No              | Array of strings | **Definition**:                                                                                                                                             |
-   |                       |                 |                  |                                                                                                                                                             |
-   |                       |                 |                  | ID of the network ACL, which can be used to filter the network ACL. Multiple IDs can be specified for filtering.                                            |
-   |                       |                 |                  |                                                                                                                                                             |
-   |                       |                 |                  | **Range**:                                                                                                                                                  |
-   |                       |                 |                  |                                                                                                                                                             |
-   |                       |                 |                  | N/A                                                                                                                                                         |
-   +-----------------------+-----------------+------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+
-   | name                  | No              | Array of strings | **Definition**:                                                                                                                                             |
-   |                       |                 |                  |                                                                                                                                                             |
-   |                       |                 |                  | Name of the network ACL, which can be used to filter the network ACL. Multiple names can be specified for filtering.                                        |
-   |                       |                 |                  |                                                                                                                                                             |
-   |                       |                 |                  | **Range**:                                                                                                                                                  |
-   |                       |                 |                  |                                                                                                                                                             |
-   |                       |                 |                  | N/A                                                                                                                                                         |
-   +-----------------------+-----------------+------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+
-   | status                | No              | String           | **Definition**:                                                                                                                                             |
-   |                       |                 |                  |                                                                                                                                                             |
-   |                       |                 |                  | Network ACL status, which indicates whether the network ACL has been associated with a subnet. This value can be used to filter the network ACL.            |
-   |                       |                 |                  |                                                                                                                                                             |
-   |                       |                 |                  | **Range**:                                                                                                                                                  |
-   |                       |                 |                  |                                                                                                                                                             |
-   |                       |                 |                  | -  ACTIVE: Filter network ACLs that have been associated with subnets.                                                                                      |
-   |                       |                 |                  |                                                                                                                                                             |
-   |                       |                 |                  | -  INACTIVE: Filter network ACLs that have not been associated with subnets.                                                                                |
-   +-----------------------+-----------------+------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+
-   | admin_state_up        | No              | Boolean          | **Definition**:                                                                                                                                             |
-   |                       |                 |                  |                                                                                                                                                             |
-   |                       |                 |                  | Administrative status of a network ACL, which indicates whether the network ACL is enabled or disabled and can be used to filter the network ACL.           |
-   |                       |                 |                  |                                                                                                                                                             |
-   |                       |                 |                  | **Range**:                                                                                                                                                  |
-   |                       |                 |                  |                                                                                                                                                             |
-   |                       |                 |                  | -  true: Filter network ACLs that are enabled.                                                                                                              |
-   |                       |                 |                  |                                                                                                                                                             |
-   |                       |                 |                  | -  false: Filter network ACLs that are disabled.                                                                                                            |
-   +-----------------------+-----------------+------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+
-   | enterprise_project_id | No              | Array of strings | **Definition**:                                                                                                                                             |
-   |                       |                 |                  |                                                                                                                                                             |
-   |                       |                 |                  | ID of the enterprise project that the network ACL belongs to. You can use this field to filter network ACLs in an enterprise project.                       |
-   |                       |                 |                  |                                                                                                                                                             |
-   |                       |                 |                  | **Range**:                                                                                                                                                  |
-   |                       |                 |                  |                                                                                                                                                             |
-   |                       |                 |                  | -  The value is **0** or a string that contains a maximum of 36 characters in UUID format with hyphens (-). **0** indicates the default enterprise project. |
-   |                       |                 |                  |                                                                                                                                                             |
-   |                       |                 |                  | -  To obtain network ACLs of all enterprise projects, set this parameter to **all_granted_eps**.                                                            |
-   +-----------------------+-----------------+------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   +-----------------------+-----------------+------------------+---------------------------------------------------------------------------------------------------------------------------------------------------+
+   | Parameter             | Mandatory       | Type             | Description                                                                                                                                       |
+   +=======================+=================+==================+===================================================================================================================================================+
+   | limit                 | No              | Integer          | **Definition**                                                                                                                                    |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | Number of resources returned on each page.                                                                                                        |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | **Range**                                                                                                                                         |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | 0 to 2000                                                                                                                                         |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | **Constraints**                                                                                                                                   |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | N/A                                                                                                                                               |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | **Default Value**                                                                                                                                 |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | N/A                                                                                                                                               |
+   +-----------------------+-----------------+------------------+---------------------------------------------------------------------------------------------------------------------------------------------------+
+   | marker                | No              | String           | **Definition**                                                                                                                                    |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | Start resource ID of pagination query. If the parameter is left blank, only resources on the first page are queried.                              |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | **Range**                                                                                                                                         |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | Network ACL ID.                                                                                                                                   |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | **Constraints**                                                                                                                                   |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | N/A                                                                                                                                               |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | **Default Value**                                                                                                                                 |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | N/A                                                                                                                                               |
+   +-----------------------+-----------------+------------------+---------------------------------------------------------------------------------------------------------------------------------------------------+
+   | id                    | No              | Array of strings | **Definition**                                                                                                                                    |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | ID of the network ACL, which can be used to filter the network ACL. Multiple IDs can be specified for filtering.                                  |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | **Range**                                                                                                                                         |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | N/A                                                                                                                                               |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | **Constraints**                                                                                                                                   |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | N/A                                                                                                                                               |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | **Default Value**                                                                                                                                 |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | N/A                                                                                                                                               |
+   +-----------------------+-----------------+------------------+---------------------------------------------------------------------------------------------------------------------------------------------------+
+   | name                  | No              | Array of strings | **Definition**                                                                                                                                    |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | Name of the network ACL, which can be used to filter the network ACL. Multiple names can be specified for filtering.                              |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | **Range**                                                                                                                                         |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | N/A                                                                                                                                               |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | **Constraints**                                                                                                                                   |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | N/A                                                                                                                                               |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | **Default Value**                                                                                                                                 |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | N/A                                                                                                                                               |
+   +-----------------------+-----------------+------------------+---------------------------------------------------------------------------------------------------------------------------------------------------+
+   | status                | No              | String           | **Definition**                                                                                                                                    |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | Network ACL status, which indicates whether the network ACL has been associated with a subnet. This value can be used to filter network ACLs.     |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | **Range**                                                                                                                                         |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | -  **ACTIVE**: Filter network ACLs that have been associated with subnets.                                                                        |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | -  **INACTIVE**: Filter network ACLs that have not been associated with subnets.                                                                  |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | **Constraints**                                                                                                                                   |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | N/A                                                                                                                                               |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | **Default Value**                                                                                                                                 |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | N/A                                                                                                                                               |
+   +-----------------------+-----------------+------------------+---------------------------------------------------------------------------------------------------------------------------------------------------+
+   | admin_state_up        | No              | Boolean          | **Definition**                                                                                                                                    |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | Administrative status of a network ACL, which indicates whether the network ACL is enabled or disabled and can be used to filter the network ACL. |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | **Range**                                                                                                                                         |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | -  **true**: Filter network ACLs that are enabled.                                                                                                |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | -  **false**: Filter network ACLs that are disabled.                                                                                              |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | **Constraints**                                                                                                                                   |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | N/A                                                                                                                                               |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | **Default Value**                                                                                                                                 |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | N/A                                                                                                                                               |
+   +-----------------------+-----------------+------------------+---------------------------------------------------------------------------------------------------------------------------------------------------+
+   | enterprise_project_id | No              | Array of strings | **Definition**                                                                                                                                    |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | ID of the enterprise project that the network ACL belongs to. You can use this field to filter network ACLs in an enterprise project.             |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | **Constraints**                                                                                                                                   |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | The value is **0** or a string that contains a maximum of 36 bytes in the UUID format with hyphens (-).                                           |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | **Range**                                                                                                                                         |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | -  **0**: queries the network ACLs used by default enterprise project.                                                                            |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | -  **all_granted_eps**: queries the network ACLs used by all enterprise projects of the current user.                                             |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | -  A specific enterprise project ID: queries the network ACLs used by a specified enterprise project.                                             |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | **Constraints**                                                                                                                                   |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | N/A                                                                                                                                               |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | **Default Value**                                                                                                                                 |
+   |                       |                 |                  |                                                                                                                                                   |
+   |                       |                 |                  | N/A                                                                                                                                               |
+   +-----------------------+-----------------+------------------+---------------------------------------------------------------------------------------------------------------------------------------------------+
 
 Request Parameters
 ------------------
@@ -112,11 +182,11 @@ Response Parameters
    +-----------------------+----------------------------------------------------------------------------------------+------------------------------------------+
    | Parameter             | Type                                                                                   | Description                              |
    +=======================+========================================================================================+==========================================+
-   | firewalls             | Array of :ref:`ListFirewallDetail <listfirewall__response_listfirewalldetail>` objects | **Definition**:                          |
+   | firewalls             | Array of :ref:`ListFirewallDetail <listfirewall__response_listfirewalldetail>` objects | **Definition**                           |
    |                       |                                                                                        |                                          |
    |                       |                                                                                        | Response body for querying network ACLs. |
    |                       |                                                                                        |                                          |
-   |                       |                                                                                        | **Range**:                               |
+   |                       |                                                                                        | **Range**                                |
    |                       |                                                                                        |                                          |
    |                       |                                                                                        | N/A                                      |
    +-----------------------+----------------------------------------------------------------------------------------+------------------------------------------+
@@ -244,39 +314,39 @@ Response Parameters
    +-----------------------+-----------------------+------------------------------------------------------------------------------------------------------------------------------------+
    | Parameter             | Type                  | Description                                                                                                                        |
    +=======================+=======================+====================================================================================================================================+
-   | key                   | String                | **Definition**:                                                                                                                    |
+   | key                   | String                | **Definition**                                                                                                                     |
    |                       |                       |                                                                                                                                    |
    |                       |                       | Tag key.                                                                                                                           |
    |                       |                       |                                                                                                                                    |
-   |                       |                       | **Range**:                                                                                                                         |
+   |                       |                       | **Range**                                                                                                                          |
    |                       |                       |                                                                                                                                    |
    |                       |                       | -  A tag key can contain a maximum of 128 Unicode characters and cannot be left blank.                                             |
    |                       |                       |                                                                                                                                    |
    |                       |                       | -  Each tag key of a resource must be unique.                                                                                      |
    |                       |                       |                                                                                                                                    |
-   |                       |                       | -  The value can contain:                                                                                                          |
-   |                       |                       |                                                                                                                                    |
-   |                       |                       |    -  Letters                                                                                                                      |
+   |                       |                       | -  A key can contain:                                                                                                              |
    |                       |                       |                                                                                                                                    |
    |                       |                       |    -  Digits                                                                                                                       |
    |                       |                       |                                                                                                                                    |
    |                       |                       |    -  Special characters: underscores (_), periods (.), colons (:), plus signs (+), hyphens (-), at signs (@), and equal signs (=) |
+   |                       |                       |                                                                                                                                    |
+   |                       |                       | - Letters                                                                                                                          |
    +-----------------------+-----------------------+------------------------------------------------------------------------------------------------------------------------------------+
-   | value                 | String                | **Definition**:                                                                                                                    |
+   | value                 | String                | **Definition**                                                                                                                     |
    |                       |                       |                                                                                                                                    |
    |                       |                       | Tag value.                                                                                                                         |
    |                       |                       |                                                                                                                                    |
-   |                       |                       | **Range**:                                                                                                                         |
+   |                       |                       | **Range**                                                                                                                          |
    |                       |                       |                                                                                                                                    |
    |                       |                       | -  Each value can contain a maximum of 255 Unicode characters and can be left blank.                                               |
    |                       |                       |                                                                                                                                    |
-   |                       |                       | -  The value can contain:                                                                                                          |
-   |                       |                       |                                                                                                                                    |
-   |                       |                       |    -  Letters                                                                                                                      |
+   |                       |                       | -  A value can contain:                                                                                                            |
    |                       |                       |                                                                                                                                    |
    |                       |                       |    -  Digits                                                                                                                       |
    |                       |                       |                                                                                                                                    |
    |                       |                       |    -  Special characters: underscores (_), colons (:), plus signs (+), hyphens (-), at signs (@), and equal signs (=)              |
+   |                       |                       |                                                                                                                                    |
+   |                       |                       | - Letters                                                                                                                          |
    +-----------------------+-----------------------+------------------------------------------------------------------------------------------------------------------------------------+
 
 .. _listfirewall__response_firewallassociation:
@@ -286,11 +356,11 @@ Response Parameters
    +-----------------------+-----------------------+------------------------------------------------------------------------------------------+
    | Parameter             | Type                  | Description                                                                              |
    +=======================+=======================+==========================================================================================+
-   | virsubnet_id          | String                | **Definition**:                                                                          |
+   | virsubnet_id          | String                | **Definition**                                                                           |
    |                       |                       |                                                                                          |
    |                       |                       | ID of the subnet associated with the network ACL.                                        |
    |                       |                       |                                                                                          |
-   |                       |                       | **Range**:                                                                               |
+   |                       |                       | **Range**                                                                                |
    |                       |                       |                                                                                          |
    |                       |                       | -  If the network ACL type is normal, it can only be associated with common subnets.     |
    |                       |                       |                                                                                          |
@@ -343,26 +413,30 @@ Example Responses
 
 **Status code: 200**
 
-Normal response to the GET operation. For more status codes, see :ref:`Status Codes <vpc_api_0002>`.
-
 .. code-block::
 
    {
+     "request_id" : "3cd93a6a027838846e21475084ed9562",
      "firewalls" : [ {
        "id" : "e9a7731d-5bd9-4250-a524-b9a076fd5629",
        "name" : "network_acl_test1",
        "description" : "network_acl_test1",
        "project_id" : "9476ea5a8a9849c38358e43c0c3a9e12",
-       "created_at" : "2022-04-07T07:30:46.000+00:00",
-       "updated_at" : "2022-04-07T07:30:46.000+00:00",
+       "created_at" : "2022-04-07T07:30:46Z",
+       "updated_at" : "2022-04-07T07:30:46Z",
        "admin_state_up" : true,
        "enterprise_project_id" : "158ad39a-dab7-45a3-9b5a-2836b3cf93f9",
        "status" : "ACTIVE",
        "tags" : [ ],
+       "type" : "normal",
        "associations" : [ {
          "virsubnet_id" : "8359e5b0-353f-4ef3-a071-98e67a34a143"
        } ]
-     } ]
+     } ],
+     "page_info" : {
+       "previous_marker" : "e9a7731d-5bd9-4250-a524-b9a076fd5629",
+       "current_count" : 1
+     }
    }
 
 Status Codes

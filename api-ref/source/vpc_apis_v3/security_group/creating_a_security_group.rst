@@ -22,13 +22,25 @@ POST /v3/{project_id}/vpc/security-groups
 
 .. table:: **Table 1** Path Parameters
 
-   +-----------------+-----------------+-----------------+--------------------------------------------------------------------+
-   | Parameter       | Mandatory       | Type            | Description                                                        |
-   +=================+=================+=================+====================================================================+
-   | project_id      | Yes             | String          | -  Definition: ID of the project that a security group belongs to. |
-   |                 |                 |                 |                                                                    |
-   |                 |                 |                 | -  Range: None                                                     |
-   +-----------------+-----------------+-----------------+--------------------------------------------------------------------+
+   +-----------------+-----------------+-----------------+-------------------------------------------------------+
+   | Parameter       | Mandatory       | Type            | Description                                           |
+   +=================+=================+=================+=======================================================+
+   | project_id      | Yes             | String          | **Definition**                                        |
+   |                 |                 |                 |                                                       |
+   |                 |                 |                 | ID of the project that the security group belongs to. |
+   |                 |                 |                 |                                                       |
+   |                 |                 |                 | **Range**                                             |
+   |                 |                 |                 |                                                       |
+   |                 |                 |                 | N/A                                                   |
+   |                 |                 |                 |                                                       |
+   |                 |                 |                 | **Constraints**                                       |
+   |                 |                 |                 |                                                       |
+   |                 |                 |                 | N/A                                                   |
+   |                 |                 |                 |                                                       |
+   |                 |                 |                 | **Default Value**                                     |
+   |                 |                 |                 |                                                       |
+   |                 |                 |                 | N/A                                                   |
+   +-----------------+-----------------+-----------------+-------------------------------------------------------+
 
 Request Parameters
 ------------------
@@ -110,53 +122,53 @@ Request Parameters
    +-----------------+-----------------+-----------------+------------------------------------------------------------------------------------------------------------------------------------+
    | Parameter       | Mandatory       | Type            | Description                                                                                                                        |
    +=================+=================+=================+====================================================================================================================================+
-   | key             | Yes             | String          | **Definition**:                                                                                                                    |
+   | key             | Yes             | String          | **Definition**                                                                                                                     |
    |                 |                 |                 |                                                                                                                                    |
    |                 |                 |                 | Tag key.                                                                                                                           |
    |                 |                 |                 |                                                                                                                                    |
-   |                 |                 |                 | **Constraints**:                                                                                                                   |
+   |                 |                 |                 | **Constraints**                                                                                                                    |
    |                 |                 |                 |                                                                                                                                    |
    |                 |                 |                 | N/A                                                                                                                                |
    |                 |                 |                 |                                                                                                                                    |
-   |                 |                 |                 | **Range**:                                                                                                                         |
+   |                 |                 |                 | **Range**                                                                                                                          |
    |                 |                 |                 |                                                                                                                                    |
    |                 |                 |                 | -  A tag key can contain a maximum of 128 Unicode characters and cannot be left blank.                                             |
    |                 |                 |                 |                                                                                                                                    |
    |                 |                 |                 | -  Each tag key of a resource must be unique.                                                                                      |
    |                 |                 |                 |                                                                                                                                    |
-   |                 |                 |                 | -  The value can contain:                                                                                                          |
-   |                 |                 |                 |                                                                                                                                    |
-   |                 |                 |                 |    -  Letters                                                                                                                      |
+   |                 |                 |                 | -  A key can contain:                                                                                                              |
    |                 |                 |                 |                                                                                                                                    |
    |                 |                 |                 |    -  Digits                                                                                                                       |
    |                 |                 |                 |                                                                                                                                    |
    |                 |                 |                 |    -  Special characters: underscores (_), periods (.), colons (:), plus signs (+), hyphens (-), at signs (@), and equal signs (=) |
    |                 |                 |                 |                                                                                                                                    |
-   |                 |                 |                 | **Default Value**:                                                                                                                 |
+   |                 |                 |                 | - Letters                                                                                                                          |
+   |                 |                 |                 |                                                                                                                                    |
+   |                 |                 |                 | **Default Value**                                                                                                                  |
    |                 |                 |                 |                                                                                                                                    |
    |                 |                 |                 | N/A                                                                                                                                |
    +-----------------+-----------------+-----------------+------------------------------------------------------------------------------------------------------------------------------------+
-   | value           | Yes             | String          | **Definition**:                                                                                                                    |
+   | value           | Yes             | String          | **Definition**                                                                                                                     |
    |                 |                 |                 |                                                                                                                                    |
    |                 |                 |                 | Tag value.                                                                                                                         |
    |                 |                 |                 |                                                                                                                                    |
-   |                 |                 |                 | **Constraints**:                                                                                                                   |
+   |                 |                 |                 | **Constraints**                                                                                                                    |
    |                 |                 |                 |                                                                                                                                    |
    |                 |                 |                 | N/A                                                                                                                                |
    |                 |                 |                 |                                                                                                                                    |
-   |                 |                 |                 | **Range**:                                                                                                                         |
+   |                 |                 |                 | **Range**                                                                                                                          |
    |                 |                 |                 |                                                                                                                                    |
    |                 |                 |                 | -  Each value can contain a maximum of 255 Unicode characters and can be left blank.                                               |
    |                 |                 |                 |                                                                                                                                    |
-   |                 |                 |                 | -  The value can contain:                                                                                                          |
-   |                 |                 |                 |                                                                                                                                    |
-   |                 |                 |                 |    -  Letters                                                                                                                      |
+   |                 |                 |                 | -  A value can contain:                                                                                                            |
    |                 |                 |                 |                                                                                                                                    |
    |                 |                 |                 |    -  Digits                                                                                                                       |
    |                 |                 |                 |                                                                                                                                    |
    |                 |                 |                 |    -  Special characters: underscores (_), colons (:), plus signs (+), hyphens (-), at signs (@), and equal signs (=)              |
    |                 |                 |                 |                                                                                                                                    |
-   |                 |                 |                 | **Default Value**:                                                                                                                 |
+   |                 |                 |                 | - Letters                                                                                                                          |
+   |                 |                 |                 |                                                                                                                                    |
+   |                 |                 |                 | **Default Value**                                                                                                                  |
    |                 |                 |                 |                                                                                                                                    |
    |                 |                 |                 | N/A                                                                                                                                |
    +-----------------+-----------------+-----------------+------------------------------------------------------------------------------------------------------------------------------------+
@@ -231,39 +243,39 @@ Response Parameters
    +-----------------------+-----------------------+------------------------------------------------------------------------------------------------------------------------------------+
    | Parameter             | Type                  | Description                                                                                                                        |
    +=======================+=======================+====================================================================================================================================+
-   | key                   | String                | **Definition**:                                                                                                                    |
+   | key                   | String                | **Definition**                                                                                                                     |
    |                       |                       |                                                                                                                                    |
    |                       |                       | Tag key.                                                                                                                           |
    |                       |                       |                                                                                                                                    |
-   |                       |                       | **Range**:                                                                                                                         |
+   |                       |                       | **Range**                                                                                                                          |
    |                       |                       |                                                                                                                                    |
    |                       |                       | -  A tag key can contain a maximum of 128 Unicode characters and cannot be left blank.                                             |
    |                       |                       |                                                                                                                                    |
    |                       |                       | -  Each tag key of a resource must be unique.                                                                                      |
    |                       |                       |                                                                                                                                    |
-   |                       |                       | -  The value can contain:                                                                                                          |
-   |                       |                       |                                                                                                                                    |
-   |                       |                       |    -  Letters                                                                                                                      |
+   |                       |                       | -  A key can contain:                                                                                                              |
    |                       |                       |                                                                                                                                    |
    |                       |                       |    -  Digits                                                                                                                       |
    |                       |                       |                                                                                                                                    |
    |                       |                       |    -  Special characters: underscores (_), periods (.), colons (:), plus signs (+), hyphens (-), at signs (@), and equal signs (=) |
+   |                       |                       |                                                                                                                                    |
+   |                       |                       | - Letters                                                                                                                          |
    +-----------------------+-----------------------+------------------------------------------------------------------------------------------------------------------------------------+
-   | value                 | String                | **Definition**:                                                                                                                    |
+   | value                 | String                | **Definition**                                                                                                                     |
    |                       |                       |                                                                                                                                    |
    |                       |                       | Tag value.                                                                                                                         |
    |                       |                       |                                                                                                                                    |
-   |                       |                       | **Range**:                                                                                                                         |
+   |                       |                       | **Range**                                                                                                                          |
    |                       |                       |                                                                                                                                    |
    |                       |                       | -  Each value can contain a maximum of 255 Unicode characters and can be left blank.                                               |
    |                       |                       |                                                                                                                                    |
-   |                       |                       | -  The value can contain:                                                                                                          |
-   |                       |                       |                                                                                                                                    |
-   |                       |                       |    -  Letters                                                                                                                      |
+   |                       |                       | -  A value can contain:                                                                                                            |
    |                       |                       |                                                                                                                                    |
    |                       |                       |    -  Digits                                                                                                                       |
    |                       |                       |                                                                                                                                    |
    |                       |                       |    -  Special characters: underscores (_), colons (:), plus signs (+), hyphens (-), at signs (@), and equal signs (=)              |
+   |                       |                       |                                                                                                                                    |
+   |                       |                       | - Letters                                                                                                                          |
    +-----------------------+-----------------------+------------------------------------------------------------------------------------------------------------------------------------+
 
 .. _vpc_apiv3_0010__response_securitygrouprule:
@@ -306,6 +318,8 @@ Response Parameters
    |                         |                       |    -  **icmpv6**                                                                                                                                                                                                                                                     |
    |                         |                       |                                                                                                                                                                                                                                                                      |
    |                         |                       |    -  IP protocol number                                                                                                                                                                                                                                             |
+   |                         |                       |                                                                                                                                                                                                                                                                      |
+   |                         |                       |    -  **null**: All protocols are supported.                                                                                                                                                                                                                         |
    +-------------------------+-----------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | ethertype               | String                | -  Definition: IP address version of a security group rule.                                                                                                                                                                                                          |
    |                         |                       |                                                                                                                                                                                                                                                                      |
@@ -317,7 +331,7 @@ Response Parameters
    +-------------------------+-----------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | multiport               | String                | -  Definition: Port range of a security group rule.                                                                                                                                                                                                                  |
    |                         |                       |                                                                                                                                                                                                                                                                      |
-   |                         |                       | -  Range: The value can be a single port (80), a port range (1-30), or inconsecutive ports separated by commas (22,3389,80).                                                                                                                                         |
+   |                         |                       | -  Range: A single port (80), consecutive ports (1-30), or inconsecutive ports (22,3389,80) are supported. If the value is null, all ports are supported.                                                                                                            |
    +-------------------------+-----------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | action                  | String                | -  Definition: Action of a security group rule.                                                                                                                                                                                                                      |
    |                         |                       |                                                                                                                                                                                                                                                                      |
@@ -333,7 +347,11 @@ Response Parameters
    +-------------------------+-----------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | remote_group_id         | String                | -  Definition: ID of the remote security group of a security group rule. If the action of the rule is **allow**, the traffic from the remote security group is allowed. If the action of the rule is **deny**, the traffic from the remote security group is denied. |
    |                         |                       |                                                                                                                                                                                                                                                                      |
-   |                         |                       | -  Range: ID of an existing security group.                                                                                                                                                                                                                          |
+   |                         |                       | -  Range:                                                                                                                                                                                                                                                            |
+   |                         |                       |                                                                                                                                                                                                                                                                      |
+   |                         |                       |    -  The value can be the ID of the tenant's security group.                                                                                                                                                                                                        |
+   |                         |                       |                                                                                                                                                                                                                                                                      |
+   |                         |                       |    -  **null**: The source of the security group rule is not a security group.                                                                                                                                                                                       |
    +-------------------------+-----------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | remote_ip_prefix        | String                | -  Definition: Remote IP address of a security group rule.                                                                                                                                                                                                           |
    |                         |                       |                                                                                                                                                                                                                                                                      |
@@ -341,19 +359,29 @@ Response Parameters
    |                         |                       |                                                                                                                                                                                                                                                                      |
    |                         |                       |    -  If **direction** is set to **ingress**, the IP address is the inbound source and will access the instances in the security group.                                                                                                                              |
    |                         |                       |                                                                                                                                                                                                                                                                      |
-   |                         |                       | -  Range: CIDR notation format. If an IP address is transferred in the request, the IP address is automatically formatted with /32 as the subnet mask, for example, 192.168.21.45/32.                                                                                |
+   |                         |                       | -  Range:                                                                                                                                                                                                                                                            |
+   |                         |                       |                                                                                                                                                                                                                                                                      |
+   |                         |                       |    -  The value is in CIDR format. If an IP address is specified in the request, the IP address is automatically formatted with /32 as the subnet mask, for example, 192.168.21.45/32.                                                                               |
+   |                         |                       |                                                                                                                                                                                                                                                                      |
+   |                         |                       |    -  **null**: The source of the security group rule is not an IP address.                                                                                                                                                                                          |
+   |                         |                       |                                                                                                                                                                                                                                                                      |
+   |                         |                       | If **remote_ip_prefix**, **remote_group_id**, and **remote_address_group_id** are all set to **null**, the security group rule allows all IP addresses by default.                                                                                                   |
    +-------------------------+-----------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | remote_address_group_id | String                | -  Definition: ID of the remote IP address group of a security group rule.                                                                                                                                                                                           |
    |                         |                       |                                                                                                                                                                                                                                                                      |
-   |                         |                       | -  Range: ID of an existing IP address group.                                                                                                                                                                                                                        |
+   |                         |                       | -  Range:                                                                                                                                                                                                                                                            |
+   |                         |                       |                                                                                                                                                                                                                                                                      |
+   |                         |                       |    -  The value can be the ID of the tenant's IP address group.                                                                                                                                                                                                      |
+   |                         |                       |                                                                                                                                                                                                                                                                      |
+   |                         |                       |    -  **null**: The source of the security group rule is not an IP address group.                                                                                                                                                                                    |
    +-------------------------+-----------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | created_at              | String                | -  Definition: Time when a security group rule was created.                                                                                                                                                                                                          |
    |                         |                       |                                                                                                                                                                                                                                                                      |
-   |                         |                       | -  Range: UTC time in the format of yyyy-MM-ddTHH:mm:ssZ                                                                                                                                                                                                             |
+   |                         |                       | -  Range: N/A                                                                                                                                                                                                                                                        |
    +-------------------------+-----------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | updated_at              | String                | -  Definition: Time when a security group rule was updated.                                                                                                                                                                                                          |
    |                         |                       |                                                                                                                                                                                                                                                                      |
-   |                         |                       | -  Range: UTC time in the format of yyyy-MM-ddTHH:mm:ssZ                                                                                                                                                                                                             |
+   |                         |                       | -  Range: N/A                                                                                                                                                                                                                                                        |
    +-------------------------+-----------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | project_id              | String                | -  Definition: ID of the project that a security group rule belongs to.                                                                                                                                                                                              |
    |                         |                       |                                                                                                                                                                                                                                                                      |
@@ -364,21 +392,33 @@ Response Parameters
 
 .. table:: **Table 9** Response body parameters
 
-   +-----------------------+-----------------------+-------------------------------+
-   | Parameter             | Type                  | Description                   |
-   +=======================+=======================+===============================+
-   | request_id            | String                | -  Definition: Request ID.    |
-   |                       |                       |                               |
-   |                       |                       | -  Range: None                |
-   +-----------------------+-----------------------+-------------------------------+
-   | error_msg             | String                | -  Definition: Error message. |
-   |                       |                       |                               |
-   |                       |                       | -  Range: None                |
-   +-----------------------+-----------------------+-------------------------------+
-   | error_code            | String                | -  Definition: Error code.    |
-   |                       |                       |                               |
-   |                       |                       | -  Range: None                |
-   +-----------------------+-----------------------+-------------------------------+
+   +-----------------------+-----------------------+-----------------------+
+   | Parameter             | Type                  | Description           |
+   +=======================+=======================+=======================+
+   | request_id            | String                | **Definition**        |
+   |                       |                       |                       |
+   |                       |                       | Request ID.           |
+   |                       |                       |                       |
+   |                       |                       | **Range**             |
+   |                       |                       |                       |
+   |                       |                       | N/A                   |
+   +-----------------------+-----------------------+-----------------------+
+   | error_msg             | String                | **Definition**        |
+   |                       |                       |                       |
+   |                       |                       | Error message.        |
+   |                       |                       |                       |
+   |                       |                       | **Range**             |
+   |                       |                       |                       |
+   |                       |                       | N/A                   |
+   +-----------------------+-----------------------+-----------------------+
+   | error_code            | String                | **Definition**        |
+   |                       |                       |                       |
+   |                       |                       | Error code.           |
+   |                       |                       |                       |
+   |                       |                       | **Range**             |
+   |                       |                       |                       |
+   |                       |                       | N/A                   |
+   +-----------------------+-----------------------+-----------------------+
 
 Example Requests
 ----------------
@@ -414,8 +454,6 @@ Example Responses
 -----------------
 
 **Status code: 201**
-
-Normal response to the POST operation. For more status codes, see :ref:`Status Code <vpc_api_0002>`.
 
 .. code-block::
 
@@ -499,8 +537,6 @@ Normal response to the POST operation. For more status codes, see :ref:`Status C
    }
 
 **Status code: 202**
-
-Normal response for the specified pre-check request of API V3. For more status codes, see :ref:`Status Code <vpc_api_0002>`.
 
 .. code-block::
 

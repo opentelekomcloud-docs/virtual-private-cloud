@@ -22,51 +22,145 @@ GET /v3/{project_id}/vpc/security-groups
 
 .. table:: **Table 1** Path Parameters
 
-   +-----------------+-----------------+-----------------+-----------------------------------------------------------------------------------------------------------------+
-   | Parameter       | Mandatory       | Type            | Description                                                                                                     |
-   +=================+=================+=================+=================================================================================================================+
-   | project_id      | Yes             | String          | -  Definition: ID of the project that a security group belongs to. Multiple IDs can be specified for filtering. |
-   |                 |                 |                 |                                                                                                                 |
-   |                 |                 |                 | -  Range: None                                                                                                  |
-   +-----------------+-----------------+-----------------+-----------------------------------------------------------------------------------------------------------------+
+   +-----------------+-----------------+-----------------+-------------------------------------------------------+
+   | Parameter       | Mandatory       | Type            | Description                                           |
+   +=================+=================+=================+=======================================================+
+   | project_id      | Yes             | String          | **Definition**                                        |
+   |                 |                 |                 |                                                       |
+   |                 |                 |                 | ID of the project that the security group belongs to. |
+   |                 |                 |                 |                                                       |
+   |                 |                 |                 | **Range**                                             |
+   |                 |                 |                 |                                                       |
+   |                 |                 |                 | N/A                                                   |
+   |                 |                 |                 |                                                       |
+   |                 |                 |                 | **Constraints**                                       |
+   |                 |                 |                 |                                                       |
+   |                 |                 |                 | N/A                                                   |
+   |                 |                 |                 |                                                       |
+   |                 |                 |                 | **Default Value**                                     |
+   |                 |                 |                 |                                                       |
+   |                 |                 |                 | N/A                                                   |
+   +-----------------+-----------------+-----------------+-------------------------------------------------------+
 
 .. table:: **Table 2** Query Parameters
 
-   +-----------------------+-----------------+------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-   | Parameter             | Mandatory       | Type             | Description                                                                                                                                                               |
-   +=======================+=================+==================+===========================================================================================================================================================================+
-   | limit                 | No              | Integer          | -  Definition: Number of resources returned on each page.                                                                                                                 |
-   |                       |                 |                  |                                                                                                                                                                           |
-   |                       |                 |                  | -  Range: 0-2000                                                                                                                                                          |
-   +-----------------------+-----------------+------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-   | marker                | No              | String           | -  Definition: ID of the resource from which the pagination query starts. If the parameter is left blank, only resources on the first page are queried.                   |
-   |                       |                 |                  |                                                                                                                                                                           |
-   |                       |                 |                  | -  Range: Security group ID.                                                                                                                                              |
-   +-----------------------+-----------------+------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-   | id                    | No              | Array of strings | -  Definition: ID of a security group. This field can be used to precisely filter security groups. Multiple IDs can be specified for filtering.                           |
-   |                       |                 |                  |                                                                                                                                                                           |
-   |                       |                 |                  | -  Range: None                                                                                                                                                            |
-   +-----------------------+-----------------+------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-   | name                  | No              | Array of strings | -  Definition: Name of a security group. This field can be used to precisely filter security groups. Multiple names can be specified for filtering.                       |
-   |                       |                 |                  |                                                                                                                                                                           |
-   |                       |                 |                  | -  Range: None                                                                                                                                                            |
-   +-----------------------+-----------------+------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-   | description           | No              | Array of strings | -  Definition: Description of a security group. This field can be used to precisely filter security groups. Multiple descriptions can be specified for filtering.         |
-   |                       |                 |                  |                                                                                                                                                                           |
-   |                       |                 |                  | -  Range: None                                                                                                                                                            |
-   +-----------------------+-----------------+------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-   | enterprise_project_id | No              | String           | -  Definition: ID of the enterprise project that a security group belongs to. This field can be used to filter the security groups associated with an enterprise project. |
-   |                       |                 |                  |                                                                                                                                                                           |
-   |                       |                 |                  | -  Range:                                                                                                                                                                 |
-   |                       |                 |                  |                                                                                                                                                                           |
-   |                       |                 |                  |    -  The value is **0** or a string that contains a maximum of 36 characters in UUID format with hyphens (-). **0** indicates the default enterprise project.            |
-   |                       |                 |                  |                                                                                                                                                                           |
-   |                       |                 |                  |    -  To obtain the security groups associated with all enterprise projects that a user has permissions to view, specify **all_granted_eps**.                             |
-   +-----------------------+-----------------+------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-   | project_id            | No              | Array of strings | -  Definition: ID of the project that a security group belongs to. Multiple IDs can be specified for filtering.                                                           |
-   |                       |                 |                  |                                                                                                                                                                           |
-   |                       |                 |                  | -  Range: None                                                                                                                                                            |
-   +-----------------------+-----------------+------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   +-----------------------+-----------------+------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | Parameter             | Mandatory       | Type             | Description                                                                                                                                                  |
+   +=======================+=================+==================+==============================================================================================================================================================+
+   | limit                 | No              | Integer          | **Definition**                                                                                                                                               |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | Number of resources returned on each page.                                                                                                                   |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | **Range**                                                                                                                                                    |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | 0 to 2000                                                                                                                                                    |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | **Constraints**                                                                                                                                              |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | N/A                                                                                                                                                          |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | **Default Value**                                                                                                                                            |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | N/A                                                                                                                                                          |
+   +-----------------------+-----------------+------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | marker                | No              | String           | **Definition**                                                                                                                                               |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | Start resource ID of pagination query. If the parameter is left blank, only resources on the first page are queried.                                         |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | **Range**                                                                                                                                                    |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | Security group ID.                                                                                                                                           |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | **Constraints**                                                                                                                                              |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | N/A                                                                                                                                                          |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | **Default Value**                                                                                                                                            |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | N/A                                                                                                                                                          |
+   +-----------------------+-----------------+------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | id                    | No              | Array of strings | **Definition**                                                                                                                                               |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | Security group ID. This field can be used to precisely filter security groups. Multiple IDs can be specified for filtering.                                  |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | **Range**                                                                                                                                                    |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | N/A                                                                                                                                                          |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | **Constraints**                                                                                                                                              |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | N/A                                                                                                                                                          |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | **Default Value**                                                                                                                                            |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | N/A                                                                                                                                                          |
+   +-----------------------+-----------------+------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | name                  | No              | Array of strings | **Definition**                                                                                                                                               |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | Security group name. This field can be used to precisely filter security groups. Multiple names can be specified for filtering.                              |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | **Range**                                                                                                                                                    |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | N/A                                                                                                                                                          |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | **Constraints**                                                                                                                                              |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | N/A                                                                                                                                                          |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | **Default Value**                                                                                                                                            |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | N/A                                                                                                                                                          |
+   +-----------------------+-----------------+------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | description           | No              | Array of strings | **Definition**                                                                                                                                               |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | Security group description. This field can be used to precisely filter security groups. Multiple descriptions can be specified for filtering.                |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | **Range**                                                                                                                                                    |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | N/A                                                                                                                                                          |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | **Constraints**                                                                                                                                              |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | N/A                                                                                                                                                          |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | **Default Value**                                                                                                                                            |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | N/A                                                                                                                                                          |
+   +-----------------------+-----------------+------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | enterprise_project_id | No              | String           | **Definition**                                                                                                                                               |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | ID of the enterprise project that the security group belongs to. This field can be used to filter the security groups associated with an enterprise project. |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | **Range**                                                                                                                                                    |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | -  The value is **0** or a string that contains a maximum of 36 bytes in UUID format with hyphens (-). **0** indicates the default enterprise project.       |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | -  To obtain the security groups associated with all enterprise projects that a user has permissions to view, specify **all_granted_eps**.                   |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | **Constraints**                                                                                                                                              |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | N/A                                                                                                                                                          |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | **Default Value**                                                                                                                                            |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | N/A                                                                                                                                                          |
+   +-----------------------+-----------------+------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | project_id            | No              | Array of strings | **Definition**                                                                                                                                               |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | ID of the project that the security group belongs to.                                                                                                        |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | **Range**                                                                                                                                                    |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | N/A                                                                                                                                                          |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | **Constraints**                                                                                                                                              |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | N/A                                                                                                                                                          |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | **Default Value**                                                                                                                                            |
+   |                       |                 |                  |                                                                                                                                                              |
+   |                       |                 |                  | N/A                                                                                                                                                          |
+   +-----------------------+-----------------+------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------+
 
 Request Parameters
 ------------------
@@ -143,39 +237,39 @@ Response Parameters
    +-----------------------+-----------------------+------------------------------------------------------------------------------------------------------------------------------------+
    | Parameter             | Type                  | Description                                                                                                                        |
    +=======================+=======================+====================================================================================================================================+
-   | key                   | String                | **Definition**:                                                                                                                    |
+   | key                   | String                | **Definition**                                                                                                                     |
    |                       |                       |                                                                                                                                    |
    |                       |                       | Tag key.                                                                                                                           |
    |                       |                       |                                                                                                                                    |
-   |                       |                       | **Range**:                                                                                                                         |
+   |                       |                       | **Range**                                                                                                                          |
    |                       |                       |                                                                                                                                    |
    |                       |                       | -  A tag key can contain a maximum of 128 Unicode characters and cannot be left blank.                                             |
    |                       |                       |                                                                                                                                    |
    |                       |                       | -  Each tag key of a resource must be unique.                                                                                      |
    |                       |                       |                                                                                                                                    |
-   |                       |                       | -  The value can contain:                                                                                                          |
-   |                       |                       |                                                                                                                                    |
-   |                       |                       |    -  Letters                                                                                                                      |
+   |                       |                       | -  A key can contain:                                                                                                              |
    |                       |                       |                                                                                                                                    |
    |                       |                       |    -  Digits                                                                                                                       |
    |                       |                       |                                                                                                                                    |
    |                       |                       |    -  Special characters: underscores (_), periods (.), colons (:), plus signs (+), hyphens (-), at signs (@), and equal signs (=) |
+   |                       |                       |                                                                                                                                    |
+   |                       |                       | - Letters                                                                                                                          |
    +-----------------------+-----------------------+------------------------------------------------------------------------------------------------------------------------------------+
-   | value                 | String                | **Definition**:                                                                                                                    |
+   | value                 | String                | **Definition**                                                                                                                     |
    |                       |                       |                                                                                                                                    |
    |                       |                       | Tag value.                                                                                                                         |
    |                       |                       |                                                                                                                                    |
-   |                       |                       | **Range**:                                                                                                                         |
+   |                       |                       | **Range**                                                                                                                          |
    |                       |                       |                                                                                                                                    |
    |                       |                       | -  Each value can contain a maximum of 255 Unicode characters and can be left blank.                                               |
    |                       |                       |                                                                                                                                    |
-   |                       |                       | -  The value can contain:                                                                                                          |
-   |                       |                       |                                                                                                                                    |
-   |                       |                       |    -  Letters                                                                                                                      |
+   |                       |                       | -  A value can contain:                                                                                                            |
    |                       |                       |                                                                                                                                    |
    |                       |                       |    -  Digits                                                                                                                       |
    |                       |                       |                                                                                                                                    |
    |                       |                       |    -  Special characters: underscores (_), colons (:), plus signs (+), hyphens (-), at signs (@), and equal signs (=)              |
+   |                       |                       |                                                                                                                                    |
+   |                       |                       | - Letters                                                                                                                          |
    +-----------------------+-----------------------+------------------------------------------------------------------------------------------------------------------------------------+
 
 .. _vpc_apiv3_0011__response_pageinfo:
@@ -224,8 +318,6 @@ Example Responses
 
 **Status code: 200**
 
-Normal response to the GET operation. For more status codes, see :ref:`Status Codes <vpc_api_0002>`.
-
 .. code-block::
 
    {
@@ -235,18 +327,18 @@ Normal response to the GET operation. For more status codes, see :ref:`Status Co
        "name" : "sg-test",
        "project_id" : "060576782980d5762f9ec014dd2f1148",
        "description" : "test",
-       "enterprise_project_id" : 0,
-       "created_at" : "2019-10-16T11:11:14.000+00:00",
-       "updated_at" : "2020-03-25T10:53:46.000+00:00",
+       "enterprise_project_id" : "0",
+       "created_at" : "2019-10-16T11:11:14Z",
+       "updated_at" : "2020-03-25T10:53:46Z",
        "tags" : [ ]
      }, {
        "id" : "0b8cb773-197c-4c91-94f1-e051f0563e5a",
        "name" : "test-sg",
        "project_id" : "060576782980d5762f9ec014dd2f1148",
        "description" : "The security group is for general-purpose web servers and includes default rules that allow all inbound ICMP traffic and allow inbound traffic on ports 22, 3389, 80, and 443. This security group is suitable for ECSs that require remote login, public network ping, and website services.",
-       "enterprise_project_id" : 0,
-       "created_at" : "2019-12-03T09:02:11.000+00:00",
-       "updated_at" : "2019-12-03T09:02:11.000+00:00",
+       "enterprise_project_id" : "0",
+       "created_at" : "2019-12-03T09:02:11Z",
+       "updated_at" : "2019-12-03T09:02:11Z",
        "tags" : [ ]
      } ],
      "page_info" : {

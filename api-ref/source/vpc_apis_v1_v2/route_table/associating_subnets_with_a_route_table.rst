@@ -175,7 +175,7 @@ Response Parameters
    |                       |                       |    -  When **type** is set to **subeni**, the value is the ID of a supplementary network interface.                                     |
    +-----------------------+-----------------------+-----------------------------------------------------------------------------------------------------------------------------------------+
    | description           | String                | -  Provides supplementary information about the route.                                                                                  |
-   |                       |                       | -  The value can contain up to 255 characters and cannot contain angle brackets (< or >).                                               |
+   |                       |                       | -  The value can contain no more than 255 characters and cannot contain angle brackets (< or >).                                        |
    +-----------------------+-----------------------+-----------------------------------------------------------------------------------------------------------------------------------------+
 
 .. _vpc_apiroutetab_0005__table17950204203919:

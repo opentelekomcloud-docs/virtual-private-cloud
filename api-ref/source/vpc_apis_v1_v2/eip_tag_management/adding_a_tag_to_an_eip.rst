@@ -31,77 +31,75 @@ POST /v2.0/{project_id}/publicips/{publicip_id}/tags
 Request Parameters
 ------------------
 
--  Request parameter
+.. table:: **Table 2** Request parameter
 
-   .. table:: **Table 2** Request parameter
+   +-----------+-------------------------------------------------------+-----------+-----------------------------------------------------------------------------------------------------+
+   | Parameter | Type                                                  | Mandatory | Description                                                                                         |
+   +===========+=======================================================+===========+=====================================================================================================+
+   | tag       | :ref:`tag <eip_tag_0001__table13242848193719>` object | Yes       | Specifies the **tag** objects. For details, see :ref:`Table 3 <eip_tag_0001__table13242848193719>`. |
+   +-----------+-------------------------------------------------------+-----------+-----------------------------------------------------------------------------------------------------+
 
-      +-----------+-------------------------------------------------------+-----------+-----------------------------------------------------------------------------------------------------+
-      | Parameter | Type                                                  | Mandatory | Description                                                                                         |
-      +===========+=======================================================+===========+=====================================================================================================+
-      | tag       | :ref:`tag <eip_tag_0001__table13242848193719>` object | Yes       | Specifies the **tag** objects. For details, see :ref:`Table 3 <eip_tag_0001__table13242848193719>`. |
-      +-----------+-------------------------------------------------------+-----------+-----------------------------------------------------------------------------------------------------+
+.. _eip_tag_0001__table13242848193719:
 
-   .. _eip_tag_0001__table13242848193719:
+.. table:: **Table 3** **tag** objects
 
-   .. table:: **Table 3** **tag** objects
+   +-----------------+-----------------+-----------------+------------------------------------------------------------------------------------+
+   | Parameter       | Type            | Mandatory       | Description                                                                        |
+   +=================+=================+=================+====================================================================================+
+   | key             | String          | Yes             | -  Specifies the tag key.                                                          |
+   |                 |                 |                 | -  Cannot be left blank.                                                           |
+   |                 |                 |                 | -  Can contain a maximum of 36 characters.                                         |
+   |                 |                 |                 | -  Can contain only the following character types:                                 |
+   |                 |                 |                 |                                                                                    |
+   |                 |                 |                 |    -  Uppercase letters                                                            |
+   |                 |                 |                 |    -  Lowercase letters                                                            |
+   |                 |                 |                 |    -  Digits                                                                       |
+   |                 |                 |                 |    -  Special characters, including hyphens (-), underscores (_), and at signs (@) |
+   |                 |                 |                 |                                                                                    |
+   |                 |                 |                 | -  The tag key of a VPC must be unique.                                            |
+   +-----------------+-----------------+-----------------+------------------------------------------------------------------------------------+
+   | value           | String          | Yes             | -  Specifies the tag value.                                                        |
+   |                 |                 |                 | -  Can contain a maximum of 43 characters.                                         |
+   |                 |                 |                 | -  Can contain only the following character types:                                 |
+   |                 |                 |                 |                                                                                    |
+   |                 |                 |                 |    -  Uppercase letters                                                            |
+   |                 |                 |                 |    -  Lowercase letters                                                            |
+   |                 |                 |                 |    -  Digits                                                                       |
+   |                 |                 |                 |    -  Special characters, including hyphens (-), underscores (_), and at signs (@) |
+   +-----------------+-----------------+-----------------+------------------------------------------------------------------------------------+
 
-      +-----------------+-----------------+-----------------+------------------------------------------------------------------------------------+
-      | Parameter       | Type            | Mandatory       | Description                                                                        |
-      +=================+=================+=================+====================================================================================+
-      | key             | String          | Yes             | -  Specifies the tag key.                                                          |
-      |                 |                 |                 | -  Cannot be left blank.                                                           |
-      |                 |                 |                 | -  Can contain a maximum of 36 characters.                                         |
-      |                 |                 |                 | -  Can contain only the following character types:                                 |
-      |                 |                 |                 |                                                                                    |
-      |                 |                 |                 |    -  Uppercase letters                                                            |
-      |                 |                 |                 |    -  Lowercase letters                                                            |
-      |                 |                 |                 |    -  Digits                                                                       |
-      |                 |                 |                 |    -  Special characters, including hyphens (-), underscores (_), and at signs (@) |
-      |                 |                 |                 |                                                                                    |
-      |                 |                 |                 | -  The tag key of a VPC must be unique.                                            |
-      +-----------------+-----------------+-----------------+------------------------------------------------------------------------------------+
-      | value           | String          | Yes             | -  Specifies the tag value.                                                        |
-      |                 |                 |                 | -  Can contain a maximum of 43 characters.                                         |
-      |                 |                 |                 | -  Can contain only the following character types:                                 |
-      |                 |                 |                 |                                                                                    |
-      |                 |                 |                 |    -  Uppercase letters                                                            |
-      |                 |                 |                 |    -  Lowercase letters                                                            |
-      |                 |                 |                 |    -  Digits                                                                       |
-      |                 |                 |                 |    -  Special characters, including hyphens (-), underscores (_), and at signs (@) |
-      +-----------------+-----------------+-----------------+------------------------------------------------------------------------------------+
+Example Request
+---------------
 
--  Example request
+.. code-block:: text
 
-   .. code-block:: text
+   POST https://{Endpoint}/v2.0/{project_id}/publicips/{publicip_id}/tags
 
-      POST https://{Endpoint}/v2.0/{project_id}/publicips/{publicip_id}/tags
-
-      {
-          "tag": {
-              "key": "key1",
-              "value": "value1"
-          }
-      }
+   {
+       "tag": {
+           "key": "key1",
+           "value": "value1"
+       }
+   }
 
 Response Parameters
 -------------------
 
--  Response parameter
+None
 
-   None
+Example Response
+----------------
 
--  Example response
+None
 
-   None
+Or
 
-   Or
+.. code-block::
 
-   .. code-block::
-
-      {
-             "code":"xxx",
-             "message":"xxxxx"
-      }
+   {
+          "code":"xxx",
+          "message":"xxxxx"
+   }
 
 Status Code
 -----------

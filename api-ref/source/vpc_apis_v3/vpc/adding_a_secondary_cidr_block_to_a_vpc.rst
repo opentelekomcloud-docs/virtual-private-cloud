@@ -17,17 +17,41 @@ PUT /v3/{project_id}/vpc/vpcs/{vpc_id}/add-extend-cidr
 
 .. table:: **Table 1** Path Parameters
 
-   +-----------------+-----------------+-----------------+-----------------------------------------------------------+
-   | Parameter       | Mandatory       | Type            | Description                                               |
-   +=================+=================+=================+===========================================================+
-   | project_id      | Yes             | String          | -  Definition: ID of the project that a VPC belongs to.   |
-   |                 |                 |                 |                                                           |
-   |                 |                 |                 | -  Range: None                                            |
-   +-----------------+-----------------+-----------------+-----------------------------------------------------------+
-   | vpc_id          | Yes             | String          | -  Definition: VPC ID, which uniquely identifies the VPC. |
-   |                 |                 |                 |                                                           |
-   |                 |                 |                 | -  Range: None                                            |
-   +-----------------+-----------------+-----------------+-----------------------------------------------------------+
+   +-----------------+-----------------+-----------------+---------------------------------------------+
+   | Parameter       | Mandatory       | Type            | Description                                 |
+   +=================+=================+=================+=============================================+
+   | project_id      | Yes             | String          | **Definition**                              |
+   |                 |                 |                 |                                             |
+   |                 |                 |                 | ID of the project to which the VPC belongs. |
+   |                 |                 |                 |                                             |
+   |                 |                 |                 | **Range**                                   |
+   |                 |                 |                 |                                             |
+   |                 |                 |                 | N/A                                         |
+   |                 |                 |                 |                                             |
+   |                 |                 |                 | **Constraints**                             |
+   |                 |                 |                 |                                             |
+   |                 |                 |                 | N/A                                         |
+   |                 |                 |                 |                                             |
+   |                 |                 |                 | **Default Value**                           |
+   |                 |                 |                 |                                             |
+   |                 |                 |                 | N/A                                         |
+   +-----------------+-----------------+-----------------+---------------------------------------------+
+   | vpc_id          | Yes             | String          | **Definition**                              |
+   |                 |                 |                 |                                             |
+   |                 |                 |                 | VPC ID, which uniquely identifies a VPC.    |
+   |                 |                 |                 |                                             |
+   |                 |                 |                 | **Range**                                   |
+   |                 |                 |                 |                                             |
+   |                 |                 |                 | N/A                                         |
+   |                 |                 |                 |                                             |
+   |                 |                 |                 | **Constraints**                             |
+   |                 |                 |                 |                                             |
+   |                 |                 |                 | N/A                                         |
+   |                 |                 |                 |                                             |
+   |                 |                 |                 | **Default Value**                           |
+   |                 |                 |                 |                                             |
+   |                 |                 |                 | N/A                                         |
+   +-----------------+-----------------+-----------------+---------------------------------------------+
 
 Request Parameters
 ------------------
@@ -62,39 +86,37 @@ Request Parameters
 
 .. table:: **Table 3** AddExtendCidrOption
 
-   +-----------------+-----------------+------------------+----------------------------------------------------------------------------------------------------------+
-   | Parameter       | Mandatory       | Type             | Description                                                                                              |
-   +=================+=================+==================+==========================================================================================================+
-   | extend_cidrs    | Yes             | Array of strings | -  Definition: Secondary CIDR blocks of a VPC.                                                           |
-   |                 |                 |                  |                                                                                                          |
-   |                 |                 |                  | -  Constraints: Only IPv4 CIDR blocks are supported. Each VPC can have up to five secondary CIDR blocks. |
-   |                 |                 |                  |                                                                                                          |
-   |                 |                 |                  | -  Range: The following CIDR blocks are not supported:                                                   |
-   |                 |                 |                  |                                                                                                          |
-   |                 |                 |                  |    -  10.0.0.0/8: The IP address range is 10.0.0.0-10.255.255.255.                                       |
-   |                 |                 |                  |                                                                                                          |
-   |                 |                 |                  |    -  172.16.0.0/12: The IP address range is 172.16.0.0-172.31.255.255.                                  |
-   |                 |                 |                  |                                                                                                          |
-   |                 |                 |                  |    -  192.168.0.0/16: The IP address range is 192.168.0.0-192.168.255.255.                               |
-   |                 |                 |                  |                                                                                                          |
-   |                 |                 |                  |    -  172.31.0.0/16: The IP address range is 172.31.0.0-172.31.255.255.                                  |
-   |                 |                 |                  |                                                                                                          |
-   |                 |                 |                  |    -  100.64.0.0/10: The IP address range is 100.64.0.0-100.127.255.255.                                 |
-   |                 |                 |                  |                                                                                                          |
-   |                 |                 |                  |    -  214.0.0.0/7: The IP address range is 214.0.0.0-215.255.255.255.                                    |
-   |                 |                 |                  |                                                                                                          |
-   |                 |                 |                  |    -  198.18.0.0/15: The IP address range is 198.18.0.0-198.19.255.255.                                  |
-   |                 |                 |                  |                                                                                                          |
-   |                 |                 |                  |    -  169.254.0.0/16: The IP address range is 169.254.0.0-169.254.255.255.                               |
-   |                 |                 |                  |                                                                                                          |
-   |                 |                 |                  |    -  0.0.0.0/8: The IP address range is 0.0.0.0-0.255.255.255.                                          |
-   |                 |                 |                  |                                                                                                          |
-   |                 |                 |                  |    -  127.0.0.0/8: The IP address range is 127.0.0.0-127.255.255.255.                                    |
-   |                 |                 |                  |                                                                                                          |
-   |                 |                 |                  |    -  240.0.0.0/4: The IP address range is 240.0.0.0-255.255.255.255.                                    |
-   |                 |                 |                  |                                                                                                          |
-   |                 |                 |                  | -  Default Value: None                                                                                   |
-   +-----------------+-----------------+------------------+----------------------------------------------------------------------------------------------------------+
+   +-----------------+-----------------+------------------+------------------------------------------------------------------------------------------------------------+
+   | Parameter       | Mandatory       | Type             | Description                                                                                                |
+   +=================+=================+==================+============================================================================================================+
+   | extend_cidrs    | Yes             | Array of strings | -  Definition: Secondary CIDR blocks of a VPC. It cannot contain the following CIDR blocks:                |
+   |                 |                 |                  |                                                                                                            |
+   |                 |                 |                  |    -  10.0.0.0/8: The IP address range is 10.0.0.0-10.255.255.255.                                         |
+   |                 |                 |                  |                                                                                                            |
+   |                 |                 |                  |    -  172.16.0.0/12: The IP address range is 172.16.0.0-172.31.255.255.                                    |
+   |                 |                 |                  |                                                                                                            |
+   |                 |                 |                  |    -  192.168.0.0/16: The IP address range is 192.168.0.0-192.168.255.255.                                 |
+   |                 |                 |                  |                                                                                                            |
+   |                 |                 |                  |    -  172.31.0.0/16: The IP address range is 172.31.0.0-172.31.255.255.                                    |
+   |                 |                 |                  |                                                                                                            |
+   |                 |                 |                  |    -  100.64.0.0/10: The IP address range is 100.64.0.0-100.127.255.255.                                   |
+   |                 |                 |                  |                                                                                                            |
+   |                 |                 |                  |    -  214.0.0.0/7: The IP address range is 214.0.0.0-215.255.255.255.                                      |
+   |                 |                 |                  |                                                                                                            |
+   |                 |                 |                  |    -  198.18.0.0/15: The IP address range is 198.18.0.0-198.19.255.255.                                    |
+   |                 |                 |                  |                                                                                                            |
+   |                 |                 |                  |    -  169.254.0.0/16: The IP address range is 169.254.0.0-169.254.255.255.                                 |
+   |                 |                 |                  |                                                                                                            |
+   |                 |                 |                  |    -  0.0.0.0/8: The IP address range is 0.0.0.0-0.255.255.255.                                            |
+   |                 |                 |                  |                                                                                                            |
+   |                 |                 |                  |    -  127.0.0.0/8: The IP address range is 127.0.0.0-127.255.255.255.                                      |
+   |                 |                 |                  |                                                                                                            |
+   |                 |                 |                  |    -  240.0.0.0/4: The IP address range is 240.0.0.0-255.255.255.255.                                      |
+   |                 |                 |                  |                                                                                                            |
+   |                 |                 |                  | -  Constraints: Only IPv4 CIDR blocks are supported. A maximum of five secondary CIDR blocks can be added. |
+   |                 |                 |                  |                                                                                                            |
+   |                 |                 |                  | -  Default Value: N/A                                                                                      |
+   +-----------------+-----------------+------------------+------------------------------------------------------------------------------------------------------------+
 
 Response Parameters
 -------------------
@@ -146,9 +168,7 @@ Response Parameters
    |                       |                                                                                |                                                                                                                                                                    |
    |                       |                                                                                |    -  If **cidr** is not specified, the default value is **""**.                                                                                                   |
    +-----------------------+--------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-   | extend_cidrs          | Array of strings                                                               | -  Definition: Secondary CIDR blocks of a VPC.                                                                                                                     |
-   |                       |                                                                                |                                                                                                                                                                    |
-   |                       |                                                                                | -  Range: The following CIDR blocks are not supported:                                                                                                             |
+   | extend_cidrs          | Array of strings                                                               | -  Definition: Secondary CIDR block of a VPC. It cannot contain the following CIDR blocks:                                                                         |
    |                       |                                                                                |                                                                                                                                                                    |
    |                       |                                                                                |    -  10.0.0.0/8: The IP address range is 10.0.0.0-10.255.255.255.                                                                                                 |
    |                       |                                                                                |                                                                                                                                                                    |
@@ -228,82 +248,105 @@ Response Parameters
    +-----------------------+-----------------------+------------------------------------------------------------------------------------------------------------------------------------+
    | Parameter             | Type                  | Description                                                                                                                        |
    +=======================+=======================+====================================================================================================================================+
-   | key                   | String                | **Definition**:                                                                                                                    |
+   | key                   | String                | **Definition**                                                                                                                     |
    |                       |                       |                                                                                                                                    |
    |                       |                       | Tag key.                                                                                                                           |
    |                       |                       |                                                                                                                                    |
-   |                       |                       | **Range**:                                                                                                                         |
+   |                       |                       | **Range**                                                                                                                          |
    |                       |                       |                                                                                                                                    |
    |                       |                       | -  A tag key can contain a maximum of 128 Unicode characters and cannot be left blank.                                             |
    |                       |                       |                                                                                                                                    |
    |                       |                       | -  Each tag key of a resource must be unique.                                                                                      |
    |                       |                       |                                                                                                                                    |
-   |                       |                       | -  The value can contain:                                                                                                          |
-   |                       |                       |                                                                                                                                    |
-   |                       |                       |    -  Letters                                                                                                                      |
+   |                       |                       | -  A key can contain:                                                                                                              |
    |                       |                       |                                                                                                                                    |
    |                       |                       |    -  Digits                                                                                                                       |
    |                       |                       |                                                                                                                                    |
    |                       |                       |    -  Special characters: underscores (_), periods (.), colons (:), plus signs (+), hyphens (-), at signs (@), and equal signs (=) |
+   |                       |                       |                                                                                                                                    |
+   |                       |                       | - Letters                                                                                                                          |
    +-----------------------+-----------------------+------------------------------------------------------------------------------------------------------------------------------------+
-   | value                 | String                | **Definition**:                                                                                                                    |
+   | value                 | String                | **Definition**                                                                                                                     |
    |                       |                       |                                                                                                                                    |
    |                       |                       | Tag value.                                                                                                                         |
    |                       |                       |                                                                                                                                    |
-   |                       |                       | **Range**:                                                                                                                         |
+   |                       |                       | **Range**                                                                                                                          |
    |                       |                       |                                                                                                                                    |
    |                       |                       | -  Each value can contain a maximum of 255 Unicode characters and can be left blank.                                               |
    |                       |                       |                                                                                                                                    |
-   |                       |                       | -  The value can contain:                                                                                                          |
-   |                       |                       |                                                                                                                                    |
-   |                       |                       |    -  Letters                                                                                                                      |
+   |                       |                       | -  A value can contain:                                                                                                            |
    |                       |                       |                                                                                                                                    |
    |                       |                       |    -  Digits                                                                                                                       |
    |                       |                       |                                                                                                                                    |
    |                       |                       |    -  Special characters: underscores (_), colons (:), plus signs (+), hyphens (-), at signs (@), and equal signs (=)              |
+   |                       |                       |                                                                                                                                    |
+   |                       |                       | - Letters                                                                                                                          |
    +-----------------------+-----------------------+------------------------------------------------------------------------------------------------------------------------------------+
 
 **Status code: 202**
 
 .. table:: **Table 8** Response body parameters
 
-   +-----------------------+-----------------------+-------------------------------+
-   | Parameter             | Type                  | Description                   |
-   +=======================+=======================+===============================+
-   | request_id            | String                | -  Definition: Request ID.    |
-   |                       |                       |                               |
-   |                       |                       | -  Range: None                |
-   +-----------------------+-----------------------+-------------------------------+
-   | error_msg             | String                | -  Definition: Error message. |
-   |                       |                       |                               |
-   |                       |                       | -  Range: None                |
-   +-----------------------+-----------------------+-------------------------------+
-   | error_code            | String                | -  Definition: Error code.    |
-   |                       |                       |                               |
-   |                       |                       | -  Range: None                |
-   +-----------------------+-----------------------+-------------------------------+
+   +-----------------------+-----------------------+-----------------------+
+   | Parameter             | Type                  | Description           |
+   +=======================+=======================+=======================+
+   | request_id            | String                | **Definition**        |
+   |                       |                       |                       |
+   |                       |                       | Request ID.           |
+   |                       |                       |                       |
+   |                       |                       | **Range**             |
+   |                       |                       |                       |
+   |                       |                       | N/A                   |
+   +-----------------------+-----------------------+-----------------------+
+   | error_msg             | String                | **Definition**        |
+   |                       |                       |                       |
+   |                       |                       | Error message.        |
+   |                       |                       |                       |
+   |                       |                       | **Range**             |
+   |                       |                       |                       |
+   |                       |                       | N/A                   |
+   +-----------------------+-----------------------+-----------------------+
+   | error_code            | String                | **Definition**        |
+   |                       |                       |                       |
+   |                       |                       | Error code.           |
+   |                       |                       |                       |
+   |                       |                       | **Range**             |
+   |                       |                       |                       |
+   |                       |                       | N/A                   |
+   +-----------------------+-----------------------+-----------------------+
 
 Example Requests
 ----------------
 
-Add the secondary CIDR block 23.8.0.0/16 to the VPC whose ID is 0552091e-b83a-49dd-88a7-4a5c86fd9ec3.
+-  Add the secondary CIDR block 23.8.0.0/16 to the VPC whose ID is 0552091e-b83a-49dd-88a7-4a5c86fd9ec3.
 
-.. code-block:: text
+   .. code-block:: text
 
-   PUT https://{Endpoint}/v3/{project_id}/vpc/vpcs/0552091e-b83a-49dd-88a7-4a5c86fd9ec3/add-extend-cidr
+      PUT https://{Endpoint}/v3/{project_id}/vpc/vpcs/0552091e-b83a-49dd-88a7-4a5c86fd9ec3/add-extend-cidr
 
-   {
-     "vpc" : {
-       "extend_cidrs" : [ "23.8.0.0/16" ]
-     }
-   }
+      {
+        "vpc" : {
+          "extend_cidrs" : [ "23.8.0.0/16" ]
+        }
+      }
+
+-  Add the secondary CIDR block 23.8.0.0/16 to the VPC with the ID of 0552091e-b83a-49dd-88a7-4a5c86fd9ec3, and set **dry_run** to **true**.
+
+   .. code-block:: text
+
+      PUT https://{Endpoint}/v3/{project_id}/vpc/vpcs/0552091e-b83a-49dd-88a7-4a5c86fd9ec3/add-extend-cidr
+
+      {
+        "vpc" : {
+          "extend_cidrs" : [ "23.8.0.0/16" ],
+          "dry_run" : true
+        }
+      }
 
 Example Responses
 -----------------
 
 **Status code: 200**
-
-Normal response to the PUT operation. For more status codes, see :ref:`Status Code <vpc_api_0002>`.
 
 .. code-block::
 
@@ -326,14 +369,12 @@ Normal response to the PUT operation. For more status codes, see :ref:`Status Co
        } ],
        "status" : "ACTIVE",
        "project_id" : "060576782980d5762f9ec014dd2f1148",
-       "created_at" : "2018-03-23T09:26:08",
-       "updated_at" : "2018-08-24T08:49:53"
+       "created_at" : "2018-03-23T09:26:08Z",
+       "updated_at" : "2018-08-24T08:49:53Z"
      }
    }
 
 **Status code: 202**
-
-Normal response to the specified preflight request of API V3. For more status codes, see :ref:`Status Code <vpc_api_0002>`.
 
 .. code-block::
 

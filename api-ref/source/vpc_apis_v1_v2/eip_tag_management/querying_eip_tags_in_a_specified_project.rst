@@ -30,80 +30,78 @@ GET /v2.0/{project_id}/publicips/tags
 Request Parameters
 ------------------
 
--  Request parameter
+None
 
-   None
+Example Request
+---------------
 
--  Example request
+.. code-block:: text
 
-   .. code-block:: text
-
-      GET /v2.0/{project_id}/publicips/tags
+   GET /v2.0/{project_id}/publicips/tags
 
 Response Parameters
 -------------------
 
--  Response parameter
+.. table:: **Table 2** Response parameter
 
-   .. table:: **Table 2** Response parameter
+   +-----------+---------------------------------------------------------------+-------------------------------------------------------------------------------------------------------+
+   | Parameter | Type                                                          | Description                                                                                           |
+   +===========+===============================================================+=======================================================================================================+
+   | tags      | Array of :ref:`tag <eip_tag_0006__table043062842515>` objects | Specifies the **tag** object list. For details, see :ref:`Table 3 <eip_tag_0006__table043062842515>`. |
+   +-----------+---------------------------------------------------------------+-------------------------------------------------------------------------------------------------------+
 
-      +-----------+---------------------------------------------------------------+-------------------------------------------------------------------------------------------------------+
-      | Parameter | Type                                                          | Description                                                                                           |
-      +===========+===============================================================+=======================================================================================================+
-      | tags      | Array of :ref:`tag <eip_tag_0006__table043062842515>` objects | Specifies the **tag** object list. For details, see :ref:`Table 3 <eip_tag_0006__table043062842515>`. |
-      +-----------+---------------------------------------------------------------+-------------------------------------------------------------------------------------------------------+
+.. _eip_tag_0006__table043062842515:
 
-   .. _eip_tag_0006__table043062842515:
+.. table:: **Table 3** Description of the **tag** field
 
-   .. table:: **Table 3** Description of the **tag** field
+   +-----------------------+-----------------------+------------------------------------------------------------------------------------+
+   | Parameter             | Type                  | Description                                                                        |
+   +=======================+=======================+====================================================================================+
+   | key                   | String                | Specifies the tag key.                                                             |
+   |                       |                       |                                                                                    |
+   |                       |                       | -  Cannot be left blank.                                                           |
+   |                       |                       | -  Contain up to 128 characters (36 characters on the console).                    |
+   |                       |                       | -  Can contain only the following character types:                                 |
+   |                       |                       |                                                                                    |
+   |                       |                       |    -  Uppercase letters                                                            |
+   |                       |                       |    -  Lowercase letters                                                            |
+   |                       |                       |    -  Digits                                                                       |
+   |                       |                       |    -  Special characters, including hyphens (-), underscores (_), and at signs (@) |
+   +-----------------------+-----------------------+------------------------------------------------------------------------------------+
+   | values                | Array of strings      | Specifies the tag value list.                                                      |
+   |                       |                       |                                                                                    |
+   |                       |                       | -  Contain up to 255 characters (43 characters on the console).                    |
+   |                       |                       | -  Can contain only the following character types:                                 |
+   |                       |                       |                                                                                    |
+   |                       |                       |    -  Uppercase letters                                                            |
+   |                       |                       |    -  Lowercase letters                                                            |
+   |                       |                       |    -  Digits                                                                       |
+   |                       |                       |    -  Special characters, including hyphens (-), underscores (_), and at signs (@) |
+   +-----------------------+-----------------------+------------------------------------------------------------------------------------+
 
-      +-----------------------+-----------------------+------------------------------------------------------------------------------------+
-      | Parameter             | Type                  | Description                                                                        |
-      +=======================+=======================+====================================================================================+
-      | key                   | String                | Specifies the tag key.                                                             |
-      |                       |                       |                                                                                    |
-      |                       |                       | -  Cannot be left blank.                                                           |
-      |                       |                       | -  Contain up to 128 characters (36 characters on the console).                    |
-      |                       |                       | -  Can contain only the following character types:                                 |
-      |                       |                       |                                                                                    |
-      |                       |                       |    -  Uppercase letters                                                            |
-      |                       |                       |    -  Lowercase letters                                                            |
-      |                       |                       |    -  Digits                                                                       |
-      |                       |                       |    -  Special characters, including hyphens (-), underscores (_), and at signs (@) |
-      +-----------------------+-----------------------+------------------------------------------------------------------------------------+
-      | values                | Array of strings      | Specifies the tag value list.                                                      |
-      |                       |                       |                                                                                    |
-      |                       |                       | -  Contain up to 255 characters (43 characters on the console).                    |
-      |                       |                       | -  Can contain only the following character types:                                 |
-      |                       |                       |                                                                                    |
-      |                       |                       |    -  Uppercase letters                                                            |
-      |                       |                       |    -  Lowercase letters                                                            |
-      |                       |                       |    -  Digits                                                                       |
-      |                       |                       |    -  Special characters, including hyphens (-), underscores (_), and at signs (@) |
-      +-----------------------+-----------------------+------------------------------------------------------------------------------------+
+Example Response
+----------------
 
--  Example response
+.. code-block::
 
-   .. code-block::
-
-      {
-          "tags": [
-              {
-                  "key": "key1",
-                  "values": [
-                      "value1",
-                      "value2"
-                  ]
-              },
-              {
-                  "key": "key2",
-                  "values": [
-                      "value1",
-                      "value2"
-                  ]
-              }
-          ]
-      }
+   {
+       "tags": [
+           {
+               "key": "key1",
+               "values": [
+                   "value1",
+                   "value2"
+               ]
+           },
+           {
+               "key": "key2",
+               "values": [
+                   "value1",
+                   "value2"
+               ]
+           }
+       ]
+   }
 
 Status Code
 -----------
