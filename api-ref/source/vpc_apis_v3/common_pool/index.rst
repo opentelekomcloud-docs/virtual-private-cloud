@@ -5,10 +5,10 @@
 Common Pool
 ===========
 
--  :ref:`Querying EIP Pools <listpublicippool>`
+-  :ref:`Querying Common Pools <listcommonpools>`
 
 .. toctree::
    :maxdepth: 1
    :hidden: 
 
-   querying_eip_pools
+   querying_common_pools
