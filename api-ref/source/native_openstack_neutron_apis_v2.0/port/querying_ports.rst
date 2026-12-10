@@ -19,7 +19,7 @@ Example:
 
 .. code-block:: text
 
-   GET https://{Endpoint}/v2.0/ports?id={port_id}&name={port_name}&admin_state_up={is_admin_status_up}&network_id={network_id}&mac_address={port_mac}&device_id={port_device_id}&device_owner={device_owner}&tenant_id={tenant_id}&status={port_status}&fixed_ips=ip_address={ip_address}&fixed_ips=subnet_id={subnet_id}
+   GET https://{Endpoint}/v2.0/ports?id={port_id}&name={port_name}&description={description}&admin_state_up={is_admin_status_up}&network_id={network_id}&mac_address={port_mac}&device_id={port_device_id}&device_owner={device_owner}&tenant_id={tenant_id}&status={port_status}&fixed_ips=ip_address={ip_address}&fixed_ips=subnet_id={subnet_id}
 
 Example of querying ports by page
 
@@ -41,6 +41,8 @@ Example of querying ports by page
    | name            | No              | String           | Specifies the port name that is used as the filter.                                                                                                                                                                                                                                                                  |
    |                 |                 |                  |                                                                                                                                                                                                                                                                                                                      |
    |                 |                 |                  | -  The value can contain no more than 255 characters.                                                                                                                                                                                                                                                                |
+   +-----------------+-----------------+------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | description     | No              | String           | Specifies the port description that is used as the filter.                                                                                                                                                                                                                                                           |
    +-----------------+-----------------+------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | admin_state_up  | No              | Boolean          | -  Specifies the administrative state of the port that is used as the filter.                                                                                                                                                                                                                                        |
    |                 |                 |                  | -  The value can be **true** or **false**.                                                                                                                                                                                                                                                                           |
@@ -120,6 +122,12 @@ Example 6
 
    GET https://{Endpoint}/v2.0/ports?name=port_vm_50_3
 
+Example 7
+
+.. code-block:: text
+
+   GET https://{Endpoint}/v2.0/ports?description=test
+
 Response Parameter
 ------------------
 
@@ -148,6 +156,8 @@ Response Parameter
    | name                  | String                                                                                                | Specifies the port name.                                                                                                                                                                                                                                                                                                                                                                                                                  |
    |                       |                                                                                                       |                                                                                                                                                                                                                                                                                                                                                                                                                                           |
    |                       |                                                                                                       | -  The value can contain no more than 255 characters.                                                                                                                                                                                                                                                                                                                                                                                     |
+   +-----------------------+-------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | description           | String                                                                                                | Specifies the port description.                                                                                                                                                                                                                                                                                                                                                                                                           |
    +-----------------------+-------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | network_id            | String                                                                                                | Specifies the ID of the network that the port belongs to.                                                                                                                                                                                                                                                                                                                                                                                 |
    +-----------------------+-------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -333,6 +343,7 @@ Example 1
     "ports": [{
           "id": "791870bd-36a7-4d9b-b015-a78e9b06af08",
           "name": "port-test",
+          "description": "",
           "status": "DOWN",
           "admin_state_up": true,
           "fixed_ips": [],
@@ -422,6 +433,7 @@ Example 2
                "id": "7bb64706-6e46-4f94-a28a-4bc7caaab87d",
                "mac_address": "fa:16:3e:f1:0b:09",
                "name": "port_vm_50_3",
+               "description": "",
                "network_id": "a54e1b19-ce78-4b7e-b28b-d2d716cdc161",
                "security_groups": [
                    "ef69bc60-2f4b-4f97-b95b-e3b68df0c0b2"
@@ -465,6 +477,7 @@ Example 3
                "id": "ffc0bdee-8413-4fa2-bd82-fa8efe5b3a87",
                "mac_address": "fa:16:3e:2b:bc:57",
                "name": "small_net_port",
+               "description": "",
                "network_id": "b299b151-7a66-4c6f-a313-cdd3b5724296",
                "security_groups": [
                    "ef69bc60-2f4b-4f97-b95b-e3b68df0c0b2"
@@ -514,6 +527,7 @@ Example 4
                "id": "7bb64706-6e46-4f94-a28a-4bc7caaab87d",
                "mac_address": "fa:16:3e:f1:0b:09",
                "name": "port_vm_50_3",
+               "description": "",
                "network_id": "a54e1b19-ce78-4b7e-b28b-d2d716cdc161",
                "security_groups": [
                    "ef69bc60-2f4b-4f97-b95b-e3b68df0c0b2"
@@ -563,6 +577,7 @@ Example 5
                "id": "7bb64706-6e46-4f94-a28a-4bc7caaab87d",
                "mac_address": "fa:16:3e:f1:0b:09",
                "name": "port_vm_50_3",
+               "description": "",
                "network_id": "a54e1b19-ce78-4b7e-b28b-d2d716cdc161",
                "security_groups": [
                    "ef69bc60-2f4b-4f97-b95b-e3b68df0c0b2"
@@ -607,6 +622,7 @@ Example 6
                "device_id": "",
                "port_security_enabled":true,
                "name": "port_vm_50_3",
+               "description": "",
                "admin_state_up": true,
                "network_id": "9898a82d-7795-4ad5-bf2c-0ed8b822be4f",
                "tenant_id": "3e4a1816927f405cacbc3dca1e05111e",
@@ -642,10 +658,11 @@ Example 6
                ],
                "device_id": "e6c05704-c907-4cc1-8106-69b0996c43b9",
                "name": "port_vm_50_3",
+               "description": "",
                "admin_state_up": true,
                "network_id": "a54e1b19-ce78-4b7e-b28b-d2d716cdc161",
                "tenant_id": "6c9298ec8c874f7f99688489ab65f90e",
-               "project_id": "3e4a1816927f405cacbc3dca1e05111e",
+               "project_id": "db82c9e1415a464ea68048baa8acc6b8",
                "created_at": "2018-09-13T01:43:41",
                "updated_at": "2018-09-13T01:43:41",
                 "binding:vnic_type": "normal",
@@ -656,6 +673,51 @@ Example 6
        "ports_links": [
           {    "rel": "previous",
                "href": "https://{Endpoint}/v2.0/ports?name=port_vm_50_3&marker=0f405555-739f-4a19-abb7-ec11d005b3a9&page_reverse=True"
+           }
+       ]
+   }
+
+Example 7
+
+.. code-block::
+
+   {
+       "ports": [
+           {
+               "admin_state_up": true,
+               "allowed_address_pairs": [],
+               "binding:vnic_type": "normal",
+               "device_id": "",
+               "device_owner": "",
+               "port_security_enabled":true,
+               "extra_dhcp_opts": [],
+               "fixed_ips": [],
+               "dns_assignment": [
+                   {
+                       "hostname": "ip-10-1-0-37",
+                       "ip_address": "10.1.0.37",
+                       "fqdn": "ip-10-1-0-37.xxx.compute.internal."//xxx indicates the region name.
+                   }
+               ],
+               "dns_name": "ip-10-1-0-37",
+               "id": "a7d98f3c-b42f-460b-96a1-07601e145961",
+               "mac_address": "fa:16:3e:01:f7:90",
+               "name": "port-test",
+               "description": "test",
+               "network_id": "d0d58aa9-cda9-414c-9c52-6c3daf8534e6",
+               "security_groups": [
+                   "d0d58aa9-cda9-414c-9c52-6c3daf8534e6"
+               ],
+               "status": "ACTIVE",
+               "tenant_id": "db82c9e1415a464ea68048baa8acc6b8",
+               "project_id": "db82c9e1415a464ea68048baa8acc6b8" ,
+               "created_at": "2018-09-20T01:45:26",
+               "updated_at": "2018-09-20T01:45:26"
+           }
+       ],
+       "ports_links": [
+          {    "rel": "previous",
+               "href": "https://{Endpoint}/v2.0/ports?device_id=77307088-ae60-49fb-9146-924dcf1d1402&marker=7bb64706-6e46-4f94-a28a-4bc7caaab87d&page_reverse=True"
            }
        ]
    }
